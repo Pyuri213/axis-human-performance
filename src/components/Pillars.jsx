@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { pillarsData } from "../constants";
+import { pillarsData, threeSteps } from "../constants";
 import useScrollReveal from "../hooks/useScrollReveal";
 import SectionHeader from "./ui/SectionHeader";
 
@@ -99,6 +99,31 @@ const Pillars = () => {
               </div>
             </article>
           ))}
+        </div>
+
+        {/* Compact 3-Step Method Strip */}
+        <div className="mt-14 pt-10 border-t border-white/10">
+          <p className="text-center text-xs font-bold uppercase tracking-[0.24em] text-[#cfaf82] mb-6">
+            Como Entregamos em 3 Passos
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {threeSteps.map((s) => (
+              <div
+                key={s.step}
+                className="axis-surface rounded-2xl p-6 border border-white/10"
+              >
+                <span className="inline-block text-xs font-bold tracking-[0.2em] text-[#cfaf82] mb-2">
+                  PASSO {s.step}
+                </span>
+                <h4 className="text-base sm:text-lg font-bold axis-text-main mb-2">
+                  {s.title}
+                </h4>
+                <p className="text-xs sm:text-sm axis-text-sub leading-relaxed">
+                  {s.desc}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

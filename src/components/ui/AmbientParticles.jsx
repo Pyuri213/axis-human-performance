@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 
-const PARTICLE_COUNT = 32;
-const REPULSION_RADIUS = 110;
-const REPULSION_FORCE = 0.65;
+const PARTICLE_COUNT = 56;
+const REPULSION_RADIUS = 160;
+const LINK_DISTANCE = 115;
 
 const AmbientParticles = ({ className = "" }) => {
   const canvasRef = useRef(null);
@@ -29,14 +29,20 @@ const AmbientParticles = ({ className = "" }) => {
     let isVisible = true;
     const pointer = { x: -9999, y: -9999, active: false };
 
-    const particles = Array.from({ length: PARTICLE_COUNT }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      vx: (Math.random() - 0.5) * 0.22,
-      vy: (Math.random() - 0.5) * 0.22,
-      radius: 1.1 + Math.random() * 1.6,
-      alpha: 0.14 + Math.random() * 0.26,
-    }));
+    const particles = Array.from({ length: PARTICLE_COUNT }, () => {
+      const depth = 0.4 + Math.random() * 0.9;
+      return {
+        x: Math.random(),
+        y: Math.random(),
+        vx: (Math.random() - 0.5) * 0.35 * depth,
+        vy: (-0.12 - Math.random() * 0.25) * depth, // subtle antigravity upward float
+        baseVy: (-0.12 - Math.random() * 0.22) * depth,
+        radius: 1.1 + depth * 1.5,
+        alpha: 0.16 + depth * 0.32,
+        depth,
+        warm: Math.random() > 0.28,
+      };
+    });
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -59,9 +65,15 @@ const AmbientParticles = ({ className = "" }) => {
 
     const handlePointerMove = (e) => {
       const rect = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
-      pointer.active = true;
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      if (x >= 0 && x <= width && y >= 0 && y <= height) {
+        pointer.x = x;
+        pointer.y = y;
+        pointer.active = true;
+      } else {
+        pointer.active = false;
+      }
     };
 
     const handlePointerLeave = () => {
@@ -76,6 +88,25 @@ const AmbientParticles = ({ className = "" }) => {
 
       ctx.clearRect(0, 0, width, height);
 
+      // Soft interactive cursor aura (Antigravity-style field)
+      if (isFinePointer && pointer.active) {
+        const aura = ctx.createRadialGradient(
+          pointer.x,
+          pointer.y,
+          0,
+          pointer.x,
+          pointer.y,
+          REPULSION_RADIUS
+        );
+        aura.addColorStop(0, "rgba(207, 175, 130, 0.12)");
+        aura.addColorStop(0.55, "rgba(207, 175, 130, 0.04)");
+        aura.addColorStop(1, "rgba(207, 175, 130, 0)");
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(pointer.x, pointer.y, REPULSION_RADIUS, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
       for (let i = 0; i < particles.length; i += 1) {
         const p = particles[i];
 
@@ -85,32 +116,56 @@ const AmbientParticles = ({ className = "" }) => {
           const distSq = dx * dx + dy * dy;
           if (distSq > 0 && distSq < REPULSION_RADIUS * REPULSION_RADIUS) {
             const dist = Math.sqrt(distSq);
-            const force =
-              ((REPULSION_RADIUS - dist) / REPULSION_RADIUS) * REPULSION_FORCE;
-            p.vx += (dx / dist) * force * 0.12;
-            p.vy += (dy / dist) * force * 0.12;
+            const ratio = (REPULSION_RADIUS - dist) / REPULSION_RADIUS;
+            const nx = dx / dist;
+            const ny = dy / dist;
+            // Radial antigravity push + subtle tangential swirl
+            p.vx += (nx * 0.55 - ny * 0.14) * ratio * p.depth;
+            p.vy += (ny * 0.55 + nx * 0.14) * ratio * p.depth;
           }
         }
 
-        // Gentle velocity damping to preserve calm ambient drift
-        p.vx *= 0.985;
-        p.vy *= 0.985;
-
-        // Keep minimum drift speed
-        if (Math.abs(p.vx) < 0.06) p.vx += (Math.random() - 0.5) * 0.04;
-        if (Math.abs(p.vy) < 0.06) p.vy += (Math.random() - 0.5) * 0.04;
+        // Smooth damping back toward calm antigravity upward drift
+        p.vx *= 0.965;
+        p.vy = p.vy * 0.965 + p.baseVy * 0.035;
 
         p.x += p.vx;
         p.y += p.vy;
 
-        if (p.x < -10) p.x = width + 10;
-        if (p.x > width + 10) p.x = -10;
-        if (p.y < -10) p.y = height + 10;
-        if (p.y > height + 10) p.y = -10;
+        if (p.x < -12) p.x = width + 12;
+        if (p.x > width + 12) p.x = -12;
+        if (p.y < -12) p.y = height + 12;
+        if (p.y > height + 12) p.y = -12;
+
+        // Draw subtle constellation lines when near pointer
+        if (isFinePointer && pointer.active) {
+          const pdx = p.x - pointer.x;
+          const pdy = p.y - pointer.y;
+          if (pdx * pdx + pdy * pdy < (REPULSION_RADIUS + 40) ** 2) {
+            for (let j = i + 1; j < particles.length; j += 1) {
+              const q = particles[j];
+              const lx = p.x - q.x;
+              const ly = p.y - q.y;
+              const lDistSq = lx * lx + ly * ly;
+              if (lDistSq < LINK_DISTANCE * LINK_DISTANCE) {
+                const lAlpha =
+                  (1 - Math.sqrt(lDistSq) / LINK_DISTANCE) * 0.24;
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.strokeStyle = `rgba(207, 175, 130, ${lAlpha})`;
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+              }
+            }
+          }
+        }
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(207, 175, 130, ${p.alpha})`;
+        ctx.fillStyle = p.warm
+          ? `rgba(207, 175, 130, ${p.alpha})`
+          : `rgba(244, 236, 221, ${p.alpha * 0.85})`;
         ctx.fill();
       }
 
@@ -130,8 +185,10 @@ const AmbientParticles = ({ className = "" }) => {
     observer.observe(canvas);
     window.addEventListener("resize", resize, { passive: true });
     if (isFinePointer) {
-      window.addEventListener("pointermove", handlePointerMove, { passive: true });
-      window.addEventListener("pointerleave", handlePointerLeave, {
+      window.addEventListener("pointermove", handlePointerMove, {
+        passive: true,
+      });
+      document.addEventListener("pointerleave", handlePointerLeave, {
         passive: true,
       });
     }
@@ -144,7 +201,7 @@ const AmbientParticles = ({ className = "" }) => {
       window.removeEventListener("resize", resize);
       if (isFinePointer) {
         window.removeEventListener("pointermove", handlePointerMove);
-        window.removeEventListener("pointerleave", handlePointerLeave);
+        document.removeEventListener("pointerleave", handlePointerLeave);
       }
     };
   }, []);
@@ -153,7 +210,7 @@ const AmbientParticles = ({ className = "" }) => {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className={`absolute inset-0 w-full h-full pointer-events-none ${className}`.trim()}
+      className={`pointer-events-none absolute inset-0 w-full h-full ${className}`}
     />
   );
 };

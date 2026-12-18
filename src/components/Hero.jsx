@@ -47,6 +47,19 @@ const Hero = () => {
             { opacity: 1, y: 0, duration: 0.5, stagger: 0.08 },
             "-=0.3"
           );
+
+        // Apple-style scroll-scrubbed depth & scale on the Hero seal
+        gsap.to(".hero-logo", {
+          y: -36,
+          scale: 0.9,
+          ease: "none",
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.6,
+          },
+        });
       });
 
       return () => mm.revert();
@@ -138,9 +151,9 @@ const Hero = () => {
           />
 
           <img
-            src="/brand/axis-seal.png"
+            src="/brand/axis-logo.svg"
             alt="AXIS Human Performance Diagnostic System"
-            className="w-40 h-40 sm:w-52 sm:h-52 md:w-56 md:h-56 lg:w-64 lg:h-64 rounded-full mx-auto object-contain drop-shadow-[0_12px_36px_rgba(207,175,130,0.28)] relative z-10"
+            className="w-56 sm:w-72 md:w-80 lg:w-96 mx-auto object-contain drop-shadow-2xl relative z-10"
           />
         </div>
 
@@ -197,35 +210,11 @@ const Hero = () => {
           </MagneticButton>
 
           <a
-            href="#pillars"
+            href="#problems"
             className="w-full sm:w-auto px-8 py-4 rounded-full text-sm sm:text-base font-semibold axis-surface axis-text-main lg:hover:border-[#cfaf82] active:scale-[0.97] transition-[transform,border-color] duration-200 flex items-center justify-center gap-2"
           >
-            <span>Conhecer os 3 Pilares</span>
+            <span>Ver Problemas que Resolvemos</span>
           </a>
-        </div>
-
-        {/* Operational Logic Bar with Animated Light Pulse Beam */}
-        <div className="mt-12 sm:mt-14 pt-6 w-full max-w-4xl relative">
-          {/* Animated Pulse Line Divider */}
-          <div className="relative w-full h-px bg-white/10 overflow-hidden mb-5">
-            <div className="w-1/3 h-full bg-gradient-to-r from-transparent via-[#cfaf82] to-transparent animate-pulse-beam" />
-          </div>
-
-          <p className="text-[11px] uppercase tracking-[0.22em] axis-text-muted mb-3">
-            Lógica Operacional AXIS
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm font-semibold">
-            {companyInfo.logicFlow.map((step, i) => (
-              <div key={step} className="flex items-center gap-2 sm:gap-3">
-                <span className="axis-text-main hover:text-[#cfaf82] transition-colors">
-                  {step}
-                </span>
-                {i < companyInfo.logicFlow.length - 1 && (
-                  <span className="text-[#cfaf82]">→</span>
-                )}
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>

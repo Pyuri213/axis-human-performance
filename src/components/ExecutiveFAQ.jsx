@@ -2,10 +2,13 @@ import { useState, useRef } from "react";
 import { executiveFaqs } from "../constants";
 import useScrollReveal from "../hooks/useScrollReveal";
 import SectionHeader from "./ui/SectionHeader";
+import MagneticButton from "./ui/MagneticButton";
+import useAxisStore from "../store";
 
 const ExecutiveFAQ = () => {
   const [openIndex, setOpenIndex] = useState(0);
   const sectionRef = useRef(null);
+  const { openDiagnosisModal } = useAxisStore();
 
   useScrollReveal(sectionRef, [
     { selector: ".reveal-header", y: 24, duration: 0.7, start: "top 82%" },
@@ -83,6 +86,27 @@ const ExecutiveFAQ = () => {
               </div>
             );
           })}
+        </div>
+
+        {/* Final Executive CTA Banner */}
+        <div className="mt-14 axis-surface rounded-3xl p-8 sm:p-10 border border-[#cfaf82]/30 text-center">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#cfaf82] mb-3">
+            Próximo Passo
+          </p>
+          <h3 className="text-2xl sm:text-3xl font-bold axis-text-main mb-3">
+            Pronto para organizar sua operação e escalar com clareza?
+          </h3>
+          <p className="text-sm sm:text-base axis-text-sub max-w-xl mx-auto mb-7">
+            Converse diretamente com nossa diretoria e receba um diagnóstico inicial dos gargalos da sua empresa.
+          </p>
+          <MagneticButton
+            type="button"
+            onClick={() => openDiagnosisModal("CTA Final - FAQ")}
+            className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-sm sm:text-base font-semibold text-black bg-gold-gradient hover:brightness-110 shadow-xl cursor-pointer"
+          >
+            <span>Agendar Diagnóstico Empresarial</span>
+            <span>→</span>
+          </MagneticButton>
         </div>
       </div>
     </section>

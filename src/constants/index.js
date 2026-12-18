@@ -1,10 +1,7 @@
 const navLinks = [
-  { label: "Conceito", href: "#showcase" },
-  { label: "Diagnóstico", href: "#product-viewer" },
+  { label: "Problemas", href: "#problems" },
   { label: "Auto-Avaliação", href: "#maturity-quiz" },
-  { label: "Pilares", href: "#pillars" },
-  { label: "Metodologia", href: "#methodology" },
-  { label: "Diferenciais", href: "#highlights" },
+  { label: "Pilares & Método", href: "#pillars" },
   { label: "FAQ", href: "#faq" },
 ];
 
@@ -43,103 +40,7 @@ const companyInfo = {
   ],
 };
 
-const platformModules = [
-  {
-    id: "humano",
-    badge: "MÓDULO 01 • COMPORTAMENTO & DIAGNÓSTICO",
-    shortName: "Diagnóstico Humano",
-    title: "Análise Corporal e Comportamental Empresarial",
-    leader: "Michele Mattos — CEO",
-    description:
-      "Leitura técnica de gestores, líderes e equipes para identificar padrões comportamentais, conflitos silenciosos, incompatibilidades de função e potencial real de liderança.",
-    colorHex: "#c5a880",
-    metrics: [
-      { label: "Mapeamento de Perfil", value: "360°" },
-      { label: "Redução de Ruídos", value: "-78%" },
-      { label: "Retenção & Alinhamento", value: "3.2x" },
-    ],
-    bullets: [
-      "Perfil comportamental de sócios e gestores",
-      "Análise de compatibilidade entre colaborador e cargo",
-      "Diagnóstico de conflitos e travas de liderança",
-    ],
-  },
-  {
-    id: "processos",
-    badge: "MÓDULO 02 • ESTRATÉGIA & OPERAÇÃO",
-    shortName: "AXIS OS & Processos",
-    title: "Arquitetura Operacional & Governança",
-    leader: "Andriely — COO / Operações",
-    description:
-      "Transformamos estratégias abstratas em um Sistema Operacional Empresarial (AXIS OS): processos documentados, checklists, funil comercial, CRM, contratos e indicadores de entrega.",
-    colorHex: "#1e1e22",
-    metrics: [
-      { label: "Processos Documentados", value: "100%" },
-      { label: "Autonomia da Equipe", value: "+85%" },
-      { label: "Eficiência Comercial", value: "2.6x" },
-    ],
-    bullets: [
-      "Documentação completa de rotinas e POPs",
-      "Estruturação comercial, CRM e pós-venda",
-      "Descentralização para libertar o fundador do operacional",
-    ],
-  },
-  {
-    id: "cockpit",
-    badge: "MÓDULO 03 • TECNOLOGIA & ESCALA",
-    shortName: "Cockpit SaaS & IA",
-    title: "Human Performance Diagnostic System",
-    leader: "Pablo — CTO / Tecnologia",
-    description:
-      "Plataforma proprietária SaaS para acompanhamento contínuo: dashboards executivos, histórico de diagnósticos, relatórios automatizados com IA e planos de ação auditáveis.",
-    colorHex: "#adb5bd",
-    metrics: [
-      { label: "Monitoramento", value: "Real-Time" },
-      { label: "Planos de Ação IA", value: "Ativos" },
-      { label: "Arquitetura", value: "SaaS Cloud" },
-    ],
-    bullets: [
-      "Dashboards de indicadores e evolução corporativa",
-      "Histórico comparativo de avaliações por setor",
-      "Automações inteligentes e relatórios executivos",
-    ],
-  },
-];
 
-const marketPains = [
-  {
-    id: "pain-1",
-    symptom: "Crescimento Desorganizado",
-    reality:
-      "A empresa vende e fatura, mas o caos interno cresce na mesma proporção. Faltam processos claros e padrões de entrega.",
-    solution:
-      "Implantação do AXIS OS com fluxos mapeados, responsabilidades definidas e previsibilidade operacional.",
-  },
-  {
-    id: "pain-2",
-    symptom: "Dependência Exclusiva do Dono",
-    reality:
-      "Toda decisão, aprovação ou resolução de problema precisa passar pelo fundador. Se o dono para, a operação trava.",
-    solution:
-      "Transferência do conhecimento para processos documentados, indicadores e líderes preparados para decidir.",
-  },
-  {
-    id: "pain-3",
-    symptom: "Equipes Desalinhadas e Líderes Sobrecarregados",
-    reality:
-      "Talentos alocados nas funções erradas, falhas crônicas de comunicação e gestores que não sabem conduzir pessoas.",
-    solution:
-      "Análise Corporal e Comportamental Empresarial para realocar perfis, destravar lideranças e eliminar atritos.",
-  },
-  {
-    id: "pain-4",
-    symptom: "Decisões no 'Feeling' Sem Indicadores",
-    reality:
-      "Contratações, cortes e investimentos feitos por intuição, sem diagnóstico prévio nem métricas reais de retorno.",
-    solution:
-      "Diagnóstico estruturado + Plataforma AXIS com dashboards, histórico de performance e planos de ação objetivos.",
-  },
-];
 
 const pillarsData = [
   {
@@ -201,56 +102,6 @@ const pillarsData = [
   },
 ];
 
-const methodologySteps = [
-  {
-    step: "01",
-    verb: "Diagnosticar",
-    title: "Radiografia Humana e Organizacional",
-    description:
-      "Imersão na empresa para mapear o perfil de líderes, dinâmica das equipes, gargalos operacionais, falhas de comunicação e pontos cegos da gestão.",
-    deliverable: "Relatório de Diagnóstico Integrado AXIS",
-  },
-  {
-    step: "02",
-    verb: "Organizar",
-    title: "Arquitetura de Processos & Funções",
-    description:
-      "Redesenho do organograma funcional, realocação de perfis comportamentais, criação de fluxos claros, contratos e estruturação do sistema operacional.",
-    deliverable: "Matriz de Funções & Blueprint Operacional",
-  },
-  {
-    step: "03",
-    verb: "Executar",
-    title: "Implementação Guiada de Planos de Ação",
-    description:
-      "Aplicação prática das mudanças junto aos gestores e equipes, com treinamentos comportamentais, organização comercial e rituais semanais de gestão.",
-    deliverable: "Cronograma de Execução & Governança Ativa",
-  },
-  {
-    step: "04",
-    verb: "Medir",
-    title: "Indicadores Objetivos & Telemetria",
-    description:
-      "Monitoramento contínuo através da Plataforma AXIS: conversão comercial, produtividade de equipe, evolução de clima, prazos e saúde financeira.",
-    deliverable: "Cockpit de Indicadores & KPIs",
-  },
-  {
-    step: "05",
-    verb: "Melhorar",
-    title: "Otimização Contínua Baseada em Dados",
-    description:
-      "Ciclos de revisão estratégica para corrigir desvios rapidamente, refinar processos e elevar o padrão de entrega sem gerar sobrecarga.",
-    deliverable: "Ciclos de Auditoria & Refinamento",
-  },
-  {
-    step: "06",
-    verb: "Escalar",
-    title: "Crescimento Replicável e Sustentável",
-    description:
-      "Com pessoas certas nos lugares certos, processos documentados e tecnologia ativa, a empresa multiplica resultados com segurança e previsibilidade.",
-    deliverable: "Operação Escalável & Autônoma",
-  },
-];
 
 const maturityQuizQuestions = [
   {
@@ -347,24 +198,6 @@ const maturityQuizQuestions = [
   },
 ];
 
-const beforeAfterData = {
-  withoutAxis: [
-    "Processos presos apenas na memória do dono e de funcionários antigos.",
-    "Líderes sobrecarregados apagando incêndios operacionais todos os dias.",
-    "Profissionais talentosos rendendo pouco por estarem na função incompatível com seu perfil.",
-    "Empresa que vende e fatura, mas vive desorganizada e sem previsibilidade de caixa.",
-    "Decisões tomadas por intuição ('feeling'), sem diagnóstico prévio nem indicadores.",
-    "Crescimento que gera mais estresse e caos em vez de liberdade e lucro.",
-  ],
-  withAxis: [
-    "AXIS OS implantado: processos documentados, checklists, contratos e rotinas claras.",
-    "Análise Corporal e Comportamental Empresarial: a pessoa certa na função certa.",
-    "Lideranças destravadas, comunicação limpa e redução drástica de conflitos internos.",
-    "Operação comercial estruturada com CRM, funil de vendas e acompanhamento de entregas.",
-    "Plataforma AXIS com dashboards, histórico evolutivo e planos de ação objetivos.",
-    "Estrutura replicável e autônoma, preparada para escalar sem depender 100% do fundador.",
-  ],
-};
 
 const executiveFaqs = [
   {
@@ -401,23 +234,101 @@ const executiveFaqs = [
   },
 ];
 
+const problemPatterns = [
+  {
+    id: "dependencia-dono",
+    code: "01",
+    tag: "Operação",
+    title: "Empresa dependente do dono",
+    symptom:
+      "Se você se afasta 3 dias, a operação trava ou todas as decisões voltam para o seu WhatsApp.",
+    hiddenCost: "Gargalo no crescimento e esgotamento da diretoria.",
+    solution: "Consultoria em Gestão e Processos",
+  },
+  {
+    id: "planilhas-retrabalho",
+    code: "02",
+    tag: "Tecnologia",
+    title: "Caos de planilhas e retrabalho",
+    symptom:
+      "Sua equipe perde horas copiando informações de uma planilha para outra e ainda comete erros.",
+    hiddenCost: "Tempo caro desperdiçado e dados sem confiabilidade.",
+    solution: "Sistemas e Aplicativos Sob Medida",
+  },
+  {
+    id: "equipe-desalinhada",
+    code: "03",
+    tag: "Pessoas",
+    title: "Equipe desalinhada e ruídos",
+    symptom:
+      "Contratações que não se encaixam, conflitos entre setores e líderes sobrecarregados.",
+    hiddenCost: "Alto turnover e queda silenciosa de produtividade.",
+    solution: "Análise Comportamental de Equipes",
+  },
+  {
+    id: "crescimento-sem-clareza",
+    code: "04",
+    tag: "Estratégia",
+    title: "Crescimento sem previsibilidade",
+    symptom:
+      "A empresa cresceu, mas ficou difícil saber onde surgem atrasos e o que priorizar primeiro.",
+    hiddenCost: "Decisões no achismo e margem corroída.",
+    solution: "Análise Empresarial",
+  },
+  {
+    id: "presenca-digital-fraca",
+    code: "05",
+    tag: "Posicionamento",
+    title: "Site que não gera autoridade",
+    symptom:
+      "Seu serviço é excelente, mas quem pesquisa sua empresa online não sente confiança para entrar em contato.",
+    hiddenCost: "Perda silenciosa de clientes para concorrentes.",
+    solution: "Criação de Sites Sob Medida",
+  },
+  {
+    id: "falta-indicadores",
+    code: "06",
+    tag: "Controle",
+    title: "Falta de indicadores em tempo real",
+    symptom:
+      "Você só descobre que o mês foi ruim ou que uma meta falhou depois que ele já acabou.",
+    hiddenCost: "Reação tardia a quedas de performance.",
+    solution: "Plataforma & Dashboards AXIS",
+  },
+];
+
+const threeSteps = [
+  {
+    step: "01",
+    title: "Diagnóstico 360°",
+    desc: "Mapeamos onde estão os gargalos em pessoas, processos e tecnologia — sem achismos.",
+  },
+  {
+    step: "02",
+    title: "Estruturação Sob Medida",
+    desc: "Organizamos rotinas (AXIS OS), alinhamos lideranças e construímos sistemas ou sites sob medida.",
+  },
+  {
+    step: "03",
+    title: "Escala Previsível",
+    desc: "Acompanhamento com indicadores claros para sua operação rodar com autonomia e margem.",
+  },
+];
+
 const footerLinks = [
-  { label: "Diagnóstico Empresarial", href: "#showcase" },
+  { label: "Problemas que Resolvemos", href: "#problems" },
   { label: "Auto-Avaliação Online", href: "#maturity-quiz" },
-  { label: "Os 3 Pilares", href: "#pillars" },
-  { label: "Metodologia AXIS", href: "#methodology" },
+  { label: "Pilares & Método", href: "#pillars" },
   { label: "Perguntas Frequentes", href: "#faq" },
 ];
 
 export {
   navLinks,
   companyInfo,
-  platformModules,
-  marketPains,
+  problemPatterns,
+  threeSteps,
   pillarsData,
-  methodologySteps,
   maturityQuizQuestions,
-  beforeAfterData,
   executiveFaqs,
   footerLinks,
 };

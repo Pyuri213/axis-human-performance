@@ -3,13 +3,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/all";
 import NavBar from "./components/NavBar";
 import Hero from "./components/Hero";
-import Showcase from "./components/Showcase";
-import ProductViewer from "./components/ProductViewer";
+import ProblemTriggers from "./components/ProblemTriggers";
 import MaturityQuiz from "./components/MaturityQuiz";
 import Pillars from "./components/Pillars";
-import BeforeAfter from "./components/BeforeAfter";
-import Methodology from "./components/Methodology";
-import Highlights from "./components/Highlights";
 import ExecutiveFAQ from "./components/ExecutiveFAQ";
 import Footer from "./components/Footer";
 import DiagnosisModal from "./components/DiagnosisModal";
@@ -57,13 +53,9 @@ const App = () => {
     <main className="min-h-screen overflow-x-clip selection:bg-[#cfaf82] selection:text-black">
       <NavBar />
       <Hero />
-      <Showcase />
-      <ProductViewer />
+      <ProblemTriggers />
       <MaturityQuiz />
       <Pillars />
-      <BeforeAfter />
-      <Methodology />
-      <Highlights />
       <ExecutiveFAQ />
       <Footer />
       <DiagnosisModal />
