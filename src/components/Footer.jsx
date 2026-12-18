@@ -15,9 +15,9 @@ const Footer = () => {
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3.5 mb-4">
               <img
-                src="/brand/axis-symbol.svg"
+                src="/brand/axis-seal.png"
                 alt="AXIS Logo"
-                className="w-11 h-11 object-contain"
+                className="w-12 h-12 rounded-full object-contain"
               />
               <div>
                 <span className="block text-xl font-bold tracking-[0.28em] text-gold-gradient leading-none">

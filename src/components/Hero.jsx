@@ -138,9 +138,9 @@ const Hero = () => {
           />
 
           <img
-            src="/brand/axis-logo.svg"
+            src="/brand/axis-seal.png"
             alt="AXIS Human Performance Diagnostic System"
-            className="w-56 sm:w-72 md:w-80 lg:w-96 mx-auto object-contain drop-shadow-2xl relative z-10"
+            className="w-40 h-40 sm:w-52 sm:h-52 md:w-56 md:h-56 lg:w-64 lg:h-64 rounded-full mx-auto object-contain drop-shadow-[0_12px_36px_rgba(207,175,130,0.28)] relative z-10"
           />
         </div>
 

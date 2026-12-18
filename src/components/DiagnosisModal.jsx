@@ -287,9 +287,9 @@ const DiagnosisModal = () => {
           <div className="flex items-start justify-between gap-3 mb-3">
             <div className="flex items-center gap-2.5 min-w-0">
               <img
-                src="/brand/axis-symbol.svg"
+                src="/brand/axis-seal.png"
                 alt="AXIS"
-                className="w-7 h-7 sm:w-8 sm:h-8 object-contain shrink-0"
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-contain shrink-0"
               />
               <ShinyText className="text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase leading-snug">
                 Atendimento Executivo • Maringá / PR & Brasil

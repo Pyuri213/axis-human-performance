@@ -40,9 +40,9 @@ const NavBar = () => {
           aria-label="AXIS Human Performance — Início"
         >
           <img
-            src="/brand/axis-symbol.svg"
-            alt="Símbolo AXIS"
-            className="w-9 h-9 sm:w-10 sm:h-10 object-contain transition-transform duration-300 lg:group-hover:scale-105"
+            src="/brand/axis-seal.png"
+            alt="Selo AXIS Human Performance"
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-contain transition-transform duration-300 lg:group-hover:scale-105"
           />
           <div className="flex flex-col">
             <span className="text-lg sm:text-xl font-bold tracking-[0.28em] text-gold-gradient leading-none">

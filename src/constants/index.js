@@ -18,7 +18,7 @@ const companyInfo = {
   email: "Axishumanoficial@gmail.com",
   instagram: "https://instagram.com/axishumanoficial",
   instagramHandle: "@axishumanoficial",
-  horarioAtendimento: "Seg a Sex, 07:00 – 18:00",
+  horarioAtendimento: "Seg a Sex, 08:00 – 18:00",
   inicioAtividades: "02/07/2026",
   tagline: "AXIS — Inteligência Empresarial",
   subTagline: "HUMAN PERFORMANCE DIAGNOSTIC SYSTEM",
