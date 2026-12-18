@@ -1,36 +1,21 @@
 import { useState, useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
 import { maturityQuizQuestions } from "../constants";
-import useMacbookStore from "../store";
+import useAxisStore from "../store";
+import useScrollReveal from "../hooks/useScrollReveal";
+import SectionHeader from "./ui/SectionHeader";
 
 const MaturityQuiz = () => {
   const sectionRef = useRef(null);
-  const { openDiagnosisModal } = useMacbookStore();
+  const { openDiagnosisModal } = useAxisStore();
 
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState({});
   const [showResult, setShowResult] = useState(false);
 
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".quiz-container",
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 78%",
-          },
-        }
-      );
-    },
-    { scope: sectionRef }
-  );
+  useScrollReveal(sectionRef, [
+    { selector: ".reveal-header", y: 24, duration: 0.7, start: "top 82%" },
+    { selector: ".quiz-container", y: 28, duration: 0.75, start: "top 78%" },
+  ]);
 
   const handleSelectOption = (questionId, option) => {
     const updated = { ...answers, [questionId]: option };
@@ -92,22 +77,12 @@ const MaturityQuiz = () => {
       className="py-20 sm:py-28 relative overflow-hidden"
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
-          <span className="inline-block text-xs font-bold tracking-[0.25em] uppercase text-[#cfaf82] mb-3">
-            Ferramenta Interativa • Auto-Diagnóstico Online
-          </span>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold axis-text-main leading-tight">
-            Descubra em 60 segundos o{" "}
-            <span className="text-gold-gradient">
-              Índice de Maturidade da sua Empresa
-            </span>
-          </h2>
-          <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg axis-text-sub">
-            Responda 4 perguntas rápidas e receba um diagnóstico imediato sobre
-            Pessoas, Processos e Tecnologia no seu negócio.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="Ferramenta Interativa • Auto-Diagnóstico Online"
+          title="Descubra em 60 segundos o"
+          highlight="Índice de Maturidade da sua Empresa"
+          subtitle="Responda 4 perguntas rápidas e receba um diagnóstico imediato sobre Pessoas, Processos e Tecnologia no seu negócio."
+        />
 
         {/* Quiz Card */}
         <div className="quiz-container max-w-4xl mx-auto axis-surface rounded-3xl p-6 sm:p-10 lg:p-12 border border-[#cfaf82]/35">
@@ -270,7 +245,7 @@ const MaturityQuiz = () => {
                       `Score Auto-Diagnóstico: ${totalScore}% (${levelInfo.title})`
                     )
                   }
-                  className="w-full sm:w-auto px-8 py-4 rounded-full text-xs sm:text-sm font-bold text-black bg-gold-gradient hover:brightness-110 transition-all cursor-pointer shadow-xl"
+                  className="w-full sm:w-auto px-8 py-4 rounded-full text-xs sm:text-sm font-bold text-black bg-gold-gradient hover:brightness-110 transition-[filter,transform,box-shadow] duration-200 cursor-pointer shadow-xl"
                 >
                   Receber Plano de Ação para meu Score ({totalScore}%) →
                 </button>

@@ -1,13 +1,19 @@
-import { useState, useEffect } from "react";
-import useMacbookStore from "../store";
+import { useState, useEffect, useRef } from "react";
+import useAxisStore from "../store";
+
+const RADIUS = 20;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 const ScrollToTop = () => {
   const [visible, setVisible] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const { isDiagnosisModalOpen } = useMacbookStore();
+  const progressCircleRef = useRef(null);
+  const { isDiagnosisModalOpen } = useAxisStore();
 
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId = null;
+
+    const updateScroll = () => {
+      rafId = null;
       const scrollTop =
         window.scrollY ||
         document.documentElement.scrollTop ||
@@ -21,14 +27,25 @@ const ScrollToTop = () => {
         ) - window.innerHeight;
 
       setVisible(scrollTop > 320);
-      if (docHeight > 0) {
-        setScrollProgress(Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)));
+
+      if (docHeight > 0 && progressCircleRef.current) {
+        const progress = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+        const offset = CIRCUMFERENCE - (progress / 100) * CIRCUMFERENCE;
+        progressCircleRef.current.style.strokeDashoffset = `${offset}`;
       }
     };
 
-    handleScroll();
+    const handleScroll = () => {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(updateScroll);
+    };
+
+    updateScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   const scrollToTop = () => {
@@ -38,10 +55,6 @@ const ScrollToTop = () => {
   };
 
   const isShown = visible && !isDiagnosisModalOpen;
-  const radius = 20;
-  const circumference = 2 * Math.PI * radius;
-  const strokeDashoffset =
-    circumference - (scrollProgress / 100) * circumference;
 
   return (
     <button
@@ -53,7 +66,7 @@ const ScrollToTop = () => {
         position: "fixed",
         bottom: "max(1.25rem, env(safe-area-inset-bottom))",
       }}
-      className={`right-4 sm:right-6 z-[90] w-12 h-12 sm:w-13 sm:h-13 rounded-full axis-glass border border-[#cfaf82]/45 text-[#cfaf82] lg:hover:bg-gold-gradient lg:hover:text-black active:scale-90 shadow-2xl transition-all duration-300 cursor-pointer group flex items-center justify-center touch-manipulation ${
+      className={`right-4 sm:right-6 z-[90] w-12 h-12 sm:w-13 sm:h-13 rounded-full axis-glass border border-[#cfaf82]/45 text-[#cfaf82] lg:hover:bg-gold-gradient lg:hover:text-black active:scale-90 shadow-2xl transition-[transform,opacity,background-color,color,border-color] duration-300 cursor-pointer group flex items-center justify-center touch-manipulation ${
         isShown
           ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
           : "opacity-0 translate-y-4 scale-90 pointer-events-none"
@@ -67,23 +80,23 @@ const ScrollToTop = () => {
         <circle
           cx="24"
           cy="24"
-          r={radius}
+          r={RADIUS}
           fill="none"
           stroke="currentColor"
           strokeWidth="2"
           className="opacity-15"
         />
         <circle
+          ref={progressCircleRef}
           cx="24"
           cy="24"
-          r={radius}
+          r={RADIUS}
           fill="none"
           stroke="currentColor"
           strokeWidth="2"
-          strokeDasharray={circumference}
-          strokeDashoffset={strokeDashoffset}
+          strokeDasharray={CIRCUMFERENCE}
+          strokeDashoffset={CIRCUMFERENCE}
           strokeLinecap="round"
-          className="transition-all duration-150"
         />
       </svg>
 

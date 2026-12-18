@@ -1,7 +1,10 @@
 import { useState, useEffect, useRef } from "react";
-import useMacbookStore from "../store";
+import useAxisStore from "../store";
 import ShinyText from "./ui/ShinyText";
 import MagneticButton from "./ui/MagneticButton";
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const SEGMENTS = [
   "Serviços",
@@ -81,8 +84,10 @@ const initialFormState = {
 
 const DiagnosisModal = () => {
   const { isDiagnosisModalOpen, closeDiagnosisModal, diagnosisPreset } =
-    useMacbookStore();
+    useAxisStore();
 
+  const modalPanelRef = useRef(null);
+  const previouslyFocusedRef = useRef(null);
   const bodyRef = useRef(null);
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState(initialFormState);
@@ -107,17 +112,59 @@ const DiagnosisModal = () => {
   useEffect(() => {
     if (!isDiagnosisModalOpen) return;
 
+    previouslyFocusedRef.current = document.activeElement;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
+    // Focus first focusable element inside the modal panel
+    const focusTimer = requestAnimationFrame(() => {
+      const focusables =
+        modalPanelRef.current?.querySelectorAll(FOCUSABLE_SELECTOR);
+      if (focusables && focusables.length > 0) {
+        focusables[0].focus();
+      }
+    });
+
     const handleKeyDown = (e) => {
-      if (e.key === "Escape") closeDiagnosisModal();
+      if (e.key === "Escape") {
+        closeDiagnosisModal();
+        return;
+      }
+
+      if (e.key === "Tab" && modalPanelRef.current) {
+        const focusables = Array.from(
+          modalPanelRef.current.querySelectorAll(FOCUSABLE_SELECTOR)
+        );
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (e.shiftKey) {
+          if (
+            document.activeElement === first ||
+            !modalPanelRef.current.contains(document.activeElement)
+          ) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (
+          document.activeElement === last ||
+          !modalPanelRef.current.contains(document.activeElement)
+        ) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
+
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
+      cancelAnimationFrame(focusTimer);
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      previouslyFocusedRef.current?.focus?.();
     };
   }, [isDiagnosisModalOpen, closeDiagnosisModal]);
 
@@ -208,7 +255,7 @@ const DiagnosisModal = () => {
       .filter(Boolean)
       .join("\n");
 
-    return `https://wa.me/5544999999999?text=${encodeURIComponent(text)}`;
+    return `https://wa.me/554491578904?text=${encodeURIComponent(text)}`;
   };
 
   const getFieldClass = (fieldName) =>
@@ -231,7 +278,10 @@ const DiagnosisModal = () => {
       aria-labelledby="modal-title"
     >
       {/* 3-Zone Flex Modal: Fixed Header + Scrollable Body + Fixed Footer */}
-      <div className="t-modal-panel axis-surface w-full max-w-2xl rounded-3xl border border-[#cfaf82]/40 flex flex-col max-h-[90dvh] overflow-hidden">
+      <div
+        ref={modalPanelRef}
+        className="t-modal-panel axis-surface w-full max-w-2xl rounded-3xl border border-[#cfaf82]/40 flex flex-col max-h-[90dvh] overflow-hidden"
+      >
         {/* ZONE 1: Fixed Header */}
         <div className="shrink-0 px-5 sm:px-8 pt-5 sm:pt-7 pb-4 border-b border-white/10">
           <div className="flex items-start justify-between gap-3 mb-3">

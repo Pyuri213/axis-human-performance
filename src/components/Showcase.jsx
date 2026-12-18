@@ -1,50 +1,21 @@
 import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
 import { marketPains } from "../constants";
-import useMacbookStore from "../store";
+import useScrollReveal from "../hooks/useScrollReveal";
 import AnimatedCounter from "./AnimatedCounter";
 
 const Showcase = () => {
   const sectionRef = useRef(null);
-  const { openDiagnosisModal } = useMacbookStore();
 
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".showcase-header",
-        { opacity: 0, y: 24, filter: "blur(8px)" },
-        {
-          opacity: 1,
-          y: 0,
-          filter: "blur(0px)",
-          duration: 0.85,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-          },
-        }
-      );
-
-      gsap.fromTo(
-        ".pain-card",
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.7,
-          stagger: 0.15,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 75%",
-          },
-        }
-      );
+  useScrollReveal(sectionRef, [
+    { selector: ".showcase-header", y: 24, duration: 0.75, start: "top 80%" },
+    {
+      selector: ".pain-card",
+      y: 28,
+      duration: 0.65,
+      stagger: 0.12,
+      start: "top 75%",
     },
-    { scope: sectionRef }
-  );
+  ]);
 
   return (
     <section
@@ -132,7 +103,7 @@ const Showcase = () => {
             {marketPains.map((item, idx) => (
               <div
                 key={item.id}
-                className="pain-card axis-surface rounded-3xl p-6 border border-white/10 hover:border-[#cfaf82]/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                className="pain-card axis-surface rounded-3xl p-6 border border-white/10 hover:border-[#cfaf82]/50 lg:hover:-translate-y-1 transition-[transform,border-color] duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
@@ -160,26 +131,6 @@ const Showcase = () => {
               </div>
             ))}
           </div>
-        </div>
-
-        {/* Bottom Banner CTA */}
-        <div className="mt-12 axis-surface rounded-3xl p-6 sm:p-8 border border-[#cfaf82]/30 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div>
-            <h4 className="text-lg sm:text-xl font-bold axis-text-main">
-              Sua empresa se identifica com algum desses cenários?
-            </h4>
-            <p className="text-xs sm:text-sm axis-text-sub mt-1 font-normal">
-              Não tome decisões no escuro. Comece pelo Diagnóstico Integrado
-              AXIS.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => openDiagnosisModal("Diagnóstico de Gargalos")}
-            className="w-full md:w-auto shrink-0 px-7 py-3.5 rounded-full text-sm font-semibold text-black bg-gold-gradient hover:brightness-110 hover:scale-[1.02] transition-all cursor-pointer shadow-lg"
-          >
-            Mapear Gargalos da Minha Empresa →
-          </button>
         </div>
       </div>
     </section>

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 const MagneticButton = ({
   children,
@@ -9,30 +9,41 @@ const MagneticButton = ({
   ...props
 }) => {
   const buttonRef = useRef(null);
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const rafRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
 
   const handlePointerMove = (e) => {
+    const el = buttonRef.current;
     if (
-      !buttonRef.current ||
+      !el ||
       e.pointerType !== "mouse" ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       return;
     }
 
-    const rect = buttonRef.current.getBoundingClientRect();
-    const relX = e.clientX - (rect.left + rect.width / 2);
-    const relY = e.clientY - (rect.top + rect.height / 2);
+    const { clientX, clientY } = e;
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
 
-    setOffset({
-      x: Math.max(-10, Math.min(10, relX * strength)),
-      y: Math.max(-8, Math.min(8, relY * strength)),
+    rafRef.current = requestAnimationFrame(() => {
+      const rect = el.getBoundingClientRect();
+      const relX = clientX - (rect.left + rect.width / 2);
+      const relY = clientY - (rect.top + rect.height / 2);
+      const x = Math.max(-10, Math.min(10, relX * strength));
+      const y = Math.max(-8, Math.min(8, relY * strength));
+      el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     });
   };
 
   const handlePointerLeave = () => {
-    if (offset.x !== 0 || offset.y !== 0) {
-      setOffset({ x: 0, y: 0 });
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    if (buttonRef.current) {
+      buttonRef.current.style.transform = "translate3d(0px, 0px, 0)";
     }
   };
 
@@ -43,9 +54,6 @@ const MagneticButton = ({
       onClick={onClick}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      style={{
-        transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
-      }}
       className={`transition-[transform,filter,box-shadow] duration-200 ease-out active:scale-[0.97] ${className}`}
       {...props}
     >

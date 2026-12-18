@@ -1,10 +1,11 @@
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import useMacbookStore from "../store";
+import useAxisStore from "../store";
 import clsx from "clsx";
 import { platformModules } from "../constants";
 import AnimatedCounter from "./AnimatedCounter";
+import SectionHeader from "./ui/SectionHeader";
 
 const diagnosticMatrixByModule = {
   humano: [
@@ -79,8 +80,7 @@ const diagnosticMatrixByModule = {
 };
 
 const ProductViewer = () => {
-  const { activeModule, setActiveModule, openDiagnosisModal } =
-    useMacbookStore();
+  const { activeModule, setActiveModule } = useAxisStore();
   const containerRef = useRef(null);
 
   const currentModule =
@@ -90,53 +90,48 @@ const ProductViewer = () => {
     diagnosticMatrixByModule[currentModule.id] ||
     diagnosticMatrixByModule.humano;
 
-  // Animate module switch telemetry bars & cards
+  // Animate module switch telemetry bars & cards (reduced-motion safe)
   useGSAP(
     () => {
-      gsap.fromTo(
-        ".matrix-row",
-        { opacity: 0, x: -16 },
-        {
-          opacity: 1,
-          x: 0,
-          duration: 0.45,
-          stagger: 0.1,
-          ease: "power2.out",
-        }
-      );
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          ".matrix-row",
+          { opacity: 0, x: -16 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.45,
+            stagger: 0.1,
+            ease: "power2.out",
+          }
+        );
 
-      gsap.fromTo(
-        ".telemetry-bar",
-        { width: "0%" },
-        {
-          width: (i, target) => target.dataset.width || "90%",
-          duration: 1.1,
-          stagger: 0.12,
-          ease: "power3.out",
-        }
-      );
+        gsap.fromTo(
+          ".telemetry-bar",
+          { scaleX: 0, transformOrigin: "left center" },
+          {
+            scaleX: 1,
+            duration: 0.9,
+            stagger: 0.12,
+            ease: "power3.out",
+          }
+        );
+      });
+
+      return () => mm.revert();
     },
     { scope: containerRef, dependencies: [activeModule] }
   );
 
   return (
     <section id="product-viewer" ref={containerRef} className="relative">
-      {/* Section Header */}
-      <div className="max-w-4xl mx-auto text-center mb-8 sm:mb-12">
-        <span className="inline-block text-xs font-semibold tracking-[0.25em] uppercase text-[#cfaf82] mb-3">
-          Sistema de Inteligência • Diagnóstico & Performance
-        </span>
-        <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold axis-text-main leading-tight">
-          AXIS —{" "}
-          <span className="text-gold-gradient">
-            Human Performance Diagnostic System
-          </span>
-        </h2>
-        <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg axis-text-sub max-w-2xl mx-auto">
-          Explore as três frentes integradas com que diagnosticamos, organizamos
-          e aceleramos a performance da sua empresa.
-        </p>
-      </div>
+      <SectionHeader
+        eyebrow="Sistema de Inteligência • Diagnóstico & Performance"
+        title="AXIS —"
+        highlight="Human Performance Diagnostic System"
+        subtitle="Explore as três frentes integradas com que diagnosticamos, organizamos e aceleramos a performance da sua empresa."
+      />
 
       {/* Module Selector Tabs */}
       <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 mb-8 relative z-40">
@@ -148,7 +143,7 @@ const ProductViewer = () => {
               type="button"
               onClick={() => setActiveModule(mod.id)}
               className={clsx(
-                "px-5 sm:px-7 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer border",
+                "px-5 sm:px-7 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-semibold transition-[transform,background-color,color,border-color,box-shadow] duration-300 cursor-pointer border",
                 isActive
                   ? "bg-gold-gradient text-black border-transparent shadow-lg scale-105"
                   : "axis-surface axis-text-main hover:border-[#cfaf82]/60"
@@ -191,7 +186,7 @@ const ProductViewer = () => {
             {matrixItems.map((item) => (
               <div
                 key={item.area}
-                className="matrix-row p-4 sm:p-5 rounded-2xl bg-black/15 border border-white/10 hover:border-[#cfaf82]/40 transition-all"
+                className="matrix-row p-4 sm:p-5 rounded-2xl bg-black/15 border border-white/10 hover:border-[#cfaf82]/40 transition-[border-color] duration-200"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                   <span className="text-sm sm:text-base font-bold axis-text-main">
@@ -212,7 +207,7 @@ const ProductViewer = () => {
                 {/* Live Telemetry Progress Track */}
                 <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
                   <div
-                    data-width={`${item.barPercent}%`}
+                    style={{ width: `${item.barPercent}%` }}
                     className="telemetry-bar h-full rounded-full bg-gold-gradient"
                   />
                 </div>
@@ -263,7 +258,7 @@ const ProductViewer = () => {
             </div>
 
             {/* Deliverables List */}
-            <ul className="space-y-2.5 mb-6">
+            <ul className="space-y-2.5">
               {currentModule.bullets.map((item) => (
                 <li
                   key={item}
@@ -277,15 +272,6 @@ const ProductViewer = () => {
               ))}
             </ul>
           </div>
-
-          <button
-            type="button"
-            onClick={() => openDiagnosisModal(currentModule.title)}
-            className="w-full py-3.5 px-6 rounded-full text-sm font-semibold text-black bg-gold-gradient hover:brightness-110 hover:scale-[1.02] transition-all cursor-pointer shadow-lg flex items-center justify-center gap-2"
-          >
-            <span>Solicitar Diagnóstico nesta Frente</span>
-            <span>→</span>
-          </button>
         </div>
       </div>
     </section>

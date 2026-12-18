@@ -1,8 +1,8 @@
 import { companyInfo, footerLinks } from "../constants";
-import useMacbookStore from "../store";
+import useAxisStore from "../store";
 
 const Footer = () => {
-  const { openDiagnosisModal } = useMacbookStore();
+  const { openDiagnosisModal } = useAxisStore();
 
   return (
     <footer
@@ -46,7 +46,38 @@ const Footer = () => {
               </p>
               <p>
                 <strong className="axis-text-main">Sede:</strong>{" "}
-                {companyInfo.sede}
+                {companyInfo.sede} ({companyInfo.horarioAtendimento})
+              </p>
+              <p>
+                <strong className="axis-text-main">WhatsApp:</strong>{" "}
+                <a
+                  href={`https://wa.me/${companyInfo.whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#cfaf82] transition-colors"
+                >
+                  {companyInfo.whatsappDisplay}
+                </a>
+              </p>
+              <p>
+                <strong className="axis-text-main">E-mail:</strong>{" "}
+                <a
+                  href={`mailto:${companyInfo.email}`}
+                  className="hover:text-[#cfaf82] transition-colors"
+                >
+                  {companyInfo.email}
+                </a>
+              </p>
+              <p>
+                <strong className="axis-text-main">Instagram:</strong>{" "}
+                <a
+                  href={companyInfo.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#cfaf82] transition-colors"
+                >
+                  {companyInfo.instagramHandle}
+                </a>
               </p>
             </div>
           </div>
@@ -93,7 +124,7 @@ const Footer = () => {
             <button
               type="button"
               onClick={() => openDiagnosisModal("Contato via Rodapé")}
-              className="px-6 py-2.5 rounded-full text-xs font-bold text-black bg-gold-gradient hover:brightness-110 transition-all cursor-pointer"
+              className="px-6 py-2.5 rounded-full text-xs font-bold text-black bg-gold-gradient hover:brightness-110 transition-[filter,transform] duration-200 cursor-pointer"
             >
               Falar com a Diretoria Comercial →
             </button>

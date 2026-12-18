@@ -2,14 +2,15 @@ import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { companyInfo } from "../constants";
-import useMacbookStore from "../store";
+import useAxisStore from "../store";
 import ShinyText from "./ui/ShinyText";
 import MagneticButton from "./ui/MagneticButton";
+import AmbientParticles from "./ui/AmbientParticles";
 
 const Hero = () => {
   const heroRef = useRef(null);
   const logoOrbitalRef = useRef(null);
-  const { openDiagnosisModal } = useMacbookStore();
+  const { openDiagnosisModal } = useAxisStore();
 
   useGSAP(
     () => {
@@ -97,6 +98,9 @@ const Hero = () => {
       className="relative min-h-dvh pt-28 sm:pt-32 lg:pt-36 pb-16 overflow-hidden flex flex-col items-center justify-center"
       style={{ perspective: "1000px" }}
     >
+      {/* Lightweight Canvas 2D Ambient Gold Particles */}
+      <AmbientParticles />
+
       {/* Subtle Ambient Gold Radial Glow */}
       <div
         aria-hidden="true"
@@ -174,11 +178,11 @@ const Hero = () => {
           <MagneticButton
             type="button"
             onClick={() => openDiagnosisModal("Hero - Diagnóstico Executivo")}
-            className="w-full sm:w-auto px-8 py-4 rounded-full text-sm sm:text-base font-semibold text-black bg-gold-gradient hover:brightness-110 shadow-xl cursor-pointer flex items-center justify-center gap-2.5"
+            className="w-full sm:w-auto px-8 py-4 rounded-full text-sm sm:text-base font-semibold text-black bg-gold-gradient hover:brightness-110 shadow-xl cursor-pointer flex items-center justify-center gap-2.5 group"
           >
             <span>Agendar Diagnóstico Empresarial</span>
             <svg
-              className="w-4 h-4"
+              className="w-4 h-4 transition-transform duration-200 lg:group-hover:translate-x-1"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"

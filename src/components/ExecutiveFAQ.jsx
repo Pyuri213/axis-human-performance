@@ -1,34 +1,22 @@
 import { useState, useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
 import { executiveFaqs } from "../constants";
-import useMacbookStore from "../store";
+import useScrollReveal from "../hooks/useScrollReveal";
+import SectionHeader from "./ui/SectionHeader";
 
 const ExecutiveFAQ = () => {
   const [openIndex, setOpenIndex] = useState(0);
   const sectionRef = useRef(null);
-  const { openDiagnosisModal } = useMacbookStore();
 
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".faq-item",
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.65,
-          stagger: 0.1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-          },
-        }
-      );
+  useScrollReveal(sectionRef, [
+    { selector: ".reveal-header", y: 24, duration: 0.7, start: "top 82%" },
+    {
+      selector: ".faq-item",
+      y: 20,
+      duration: 0.65,
+      stagger: 0.08,
+      start: "top 80%",
     },
-    { scope: sectionRef }
-  );
+  ]);
 
   const toggleFaq = (idx) => {
     setOpenIndex(openIndex === idx ? -1 : idx);
@@ -41,19 +29,12 @@ const ExecutiveFAQ = () => {
       className="py-20 sm:py-28 relative overflow-hidden"
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-        {/* Header */}
-        <div className="text-center mb-12 sm:mb-16">
-          <span className="inline-block text-xs font-bold tracking-[0.25em] uppercase text-[#cfaf82] mb-3">
-            Esclarecimentos Estratégicos • FAQ Executivo
-          </span>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold axis-text-main leading-tight">
-            Perguntas Frequentes de{" "}
-            <span className="text-gold-gradient">Sócios e Diretores</span>
-          </h2>
-          <p className="mt-3 text-sm sm:text-base axis-text-sub">
-            Entenda como a AXIS atua na prática dentro da sua organização.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="Esclarecimentos Estratégicos • FAQ Executivo"
+          title="Perguntas Frequentes de"
+          highlight="Sócios e Diretores"
+          subtitle="Entenda como a AXIS atua na prática dentro da sua organização."
+        />
 
         {/* Accordion List */}
         <div className="space-y-3.5">
@@ -62,7 +43,7 @@ const ExecutiveFAQ = () => {
             return (
               <div
                 key={faq.question}
-                className={`faq-item axis-surface rounded-2xl border transition-all duration-300 ${
+                className={`faq-item axis-surface rounded-2xl border transition-[border-color] duration-300 ${
                   isOpen
                     ? "border-[#cfaf82]/60"
                     : "border-white/10 hover:border-[#cfaf82]/35"
@@ -102,26 +83,6 @@ const ExecutiveFAQ = () => {
               </div>
             );
           })}
-        </div>
-
-        {/* Bottom Direct Question Box */}
-        <div className="mt-10 p-6 sm:p-8 rounded-3xl axis-surface border border-[#cfaf82]/30 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div>
-            <h4 className="text-base sm:text-lg font-bold axis-text-main">
-              Possui uma demanda específica na sua empresa?
-            </h4>
-            <p className="text-xs sm:text-sm axis-text-sub mt-0.5">
-              Converse diretamente com nossa Diretoria de Operações para uma
-              avaliação personalizada.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => openDiagnosisModal("Dúvida Executiva - FAQ")}
-            className="w-full sm:w-auto shrink-0 px-6 py-3 rounded-full text-xs sm:text-sm font-bold text-black bg-gold-gradient hover:brightness-110 active:scale-[0.97] transition-[transform,filter] duration-200 cursor-pointer"
-          >
-            Falar com Especialista →
-          </button>
         </div>
       </div>
     </section>

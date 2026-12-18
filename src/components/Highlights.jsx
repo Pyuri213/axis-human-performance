@@ -1,54 +1,45 @@
-import { useMediaQuery } from "react-responsive";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import useMacbookStore from "../store";
+import { useRef } from "react";
+import useAxisStore from "../store";
+import useScrollReveal from "../hooks/useScrollReveal";
+import SectionHeader from "./ui/SectionHeader";
+import MagneticButton from "./ui/MagneticButton";
 
 const Highlights = () => {
-  const isMobile = useMediaQuery({ query: "(max-width: 1024px)" });
-  const { openDiagnosisModal } = useMacbookStore();
+  const sectionRef = useRef(null);
+  const { openDiagnosisModal } = useAxisStore();
 
-  useGSAP(() => {
-    gsap.to([".bento-left", ".bento-right"], {
-      scrollTrigger: {
-        trigger: "#highlights",
-        start: isMobile ? "top 85%" : "top 65%",
-      },
-      y: 0,
-      opacity: 1,
-      stagger: 0.25,
-      duration: 0.9,
-      ease: "power2.out",
-    });
-  }, [isMobile]);
+  useScrollReveal(sectionRef, [
+    { selector: ".reveal-header", y: 24, duration: 0.75, start: "top 82%" },
+    {
+      selector: ".bento-col",
+      y: 28,
+      duration: 0.8,
+      stagger: 0.2,
+      start: "top 80%",
+    },
+  ]);
 
   return (
     <section
       id="highlights"
+      ref={sectionRef}
       className="container mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-36"
     >
-      {/* Header */}
-      <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-20">
-        <span className="inline-block text-xs font-bold tracking-[0.25em] uppercase text-[#cfaf82] mb-3">
-          Diferenciais Executivos • Por que a AXIS?
-        </span>
-        <h2 className="text-2xl sm:text-4xl lg:text-6xl font-bold axis-text-main leading-tight">
-          O fim do improviso na{" "}
-          <span className="text-gold-gradient">gestão empresarial.</span>
-        </h2>
-        <h3 className="text-base sm:text-xl axis-text-sub font-normal mt-4">
-          Estrutura corporativa desenhada para gerar autonomia, governança e
-          escala previsível.
-        </h3>
-      </div>
+      <SectionHeader
+        eyebrow="Diferenciais Executivos • Por que a AXIS?"
+        title="O fim do improviso na"
+        highlight="gestão empresarial."
+        subtitle="Estrutura corporativa desenhada para gerar autonomia, governança e escala previsível."
+      />
 
       {/* Executive Bento Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Left Column */}
-        <div className="bento-left flex flex-col justify-between gap-6 translate-y-6 opacity-0">
+        <div className="bento-col flex flex-col justify-between gap-6">
           {/* Card 1 */}
           <div className="axis-surface rounded-3xl p-8 sm:p-10 border border-[#cfaf82]/30 relative overflow-hidden group">
             <div className="flex items-center justify-between mb-6">
-              <div className="w-12 h-12 rounded-2xl bg-[#cfaf82]/15 border border-[#cfaf82]/30 flex items-center justify-center text-[#cfaf82]">
+              <div className="w-12 h-12 rounded-2xl bg-[#cfaf82]/15 border border-[#cfaf82]/30 flex items-center justify-center text-[#cfaf82] transition-transform duration-200 lg:group-hover:scale-105">
                 <svg
                   className="w-6 h-6"
                   fill="none"
@@ -78,8 +69,8 @@ const Highlights = () => {
           </div>
 
           {/* Card 2 */}
-          <div className="axis-surface rounded-3xl p-8 sm:p-10 border border-white/10 flex flex-col sm:flex-row items-start sm:items-center gap-6">
-            <div className="w-12 h-12 rounded-2xl bg-[#cfaf82]/15 border border-[#cfaf82]/30 flex items-center justify-center text-[#cfaf82] shrink-0">
+          <div className="axis-surface rounded-3xl p-8 sm:p-10 border border-white/10 flex flex-col sm:flex-row items-start sm:items-center gap-6 group">
+            <div className="w-12 h-12 rounded-2xl bg-[#cfaf82]/15 border border-[#cfaf82]/30 flex items-center justify-center text-[#cfaf82] shrink-0 transition-transform duration-200 lg:group-hover:scale-105">
               <svg
                 className="w-6 h-6"
                 fill="none"
@@ -110,10 +101,10 @@ const Highlights = () => {
         </div>
 
         {/* Right Column */}
-        <div className="bento-right flex flex-col justify-between gap-6 translate-y-6 opacity-0">
+        <div className="bento-col flex flex-col justify-between gap-6">
           {/* Card 3 */}
-          <div className="axis-surface rounded-3xl p-8 sm:p-10 border-2 border-[#cfaf82]/50 flex flex-col sm:flex-row items-start sm:items-center gap-6">
-            <div className="w-12 h-12 rounded-2xl bg-[#cfaf82]/15 border border-[#cfaf82]/30 flex items-center justify-center text-[#cfaf82] shrink-0">
+          <div className="axis-surface rounded-3xl p-8 sm:p-10 border-2 border-[#cfaf82]/50 flex flex-col sm:flex-row items-start sm:items-center gap-6 group">
+            <div className="w-12 h-12 rounded-2xl bg-[#cfaf82]/15 border border-[#cfaf82]/30 flex items-center justify-center text-[#cfaf82] shrink-0 transition-transform duration-200 lg:group-hover:scale-105">
               <svg
                 className="w-6 h-6"
                 fill="none"
@@ -146,9 +137,9 @@ const Highlights = () => {
           </div>
 
           {/* Card 4 */}
-          <div className="axis-surface rounded-3xl p-8 sm:p-10 border border-white/10 flex flex-col justify-between">
+          <div className="axis-surface rounded-3xl p-8 sm:p-10 border border-white/10 flex flex-col justify-between group">
             <div className="flex items-center justify-between mb-6">
-              <div className="w-12 h-12 rounded-2xl bg-[#cfaf82]/15 border border-[#cfaf82]/30 flex items-center justify-center text-[#cfaf82]">
+              <div className="w-12 h-12 rounded-2xl bg-[#cfaf82]/15 border border-[#cfaf82]/30 flex items-center justify-center text-[#cfaf82] transition-transform duration-200 lg:group-hover:scale-105">
                 <svg
                   className="w-6 h-6"
                   fill="none"
@@ -210,13 +201,16 @@ const Highlights = () => {
         </p>
 
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <button
+          <MagneticButton
             type="button"
             onClick={() => openDiagnosisModal("CTA Final - Diagnóstico Completo")}
-            className="w-full sm:w-auto px-9 py-4 rounded-full text-sm sm:text-base font-bold text-black bg-gold-gradient hover:brightness-110 transition-all cursor-pointer shadow-xl"
+            className="w-full sm:w-auto px-9 py-4 rounded-full text-sm sm:text-base font-bold text-black bg-gold-gradient hover:brightness-110 cursor-pointer shadow-xl inline-flex items-center justify-center gap-2 group"
           >
-            Agendar Diagnóstico Empresarial Agora →
-          </button>
+            <span>Agendar Diagnóstico Empresarial Agora</span>
+            <span className="transition-transform duration-200 lg:group-hover:translate-x-1">
+              →
+            </span>
+          </MagneticButton>
         </div>
       </div>
     </section>

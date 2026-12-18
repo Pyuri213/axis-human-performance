@@ -1,49 +1,21 @@
 import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
 import { pillarsData } from "../constants";
-import useMacbookStore from "../store";
+import useScrollReveal from "../hooks/useScrollReveal";
+import SectionHeader from "./ui/SectionHeader";
 
 const Pillars = () => {
   const sectionRef = useRef(null);
-  const { openDiagnosisModal } = useMacbookStore();
 
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".pillars-header",
-        { opacity: 0, y: 24, filter: "blur(8px)" },
-        {
-          opacity: 1,
-          y: 0,
-          filter: "blur(0px)",
-          duration: 0.85,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-          },
-        }
-      );
-
-      gsap.fromTo(
-        ".pillar-card",
-        { opacity: 0, y: 40 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          stagger: 0.2,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 75%",
-          },
-        }
-      );
+  useScrollReveal(sectionRef, [
+    { selector: ".reveal-header", y: 24, duration: 0.75, start: "top 80%" },
+    {
+      selector: ".pillar-card",
+      y: 32,
+      duration: 0.75,
+      stagger: 0.16,
+      start: "top 75%",
     },
-    { scope: sectionRef }
-  );
+  ]);
 
   return (
     <section
@@ -52,28 +24,19 @@ const Pillars = () => {
       className="py-20 sm:py-28 lg:py-36 relative overflow-hidden"
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="pillars-header max-w-3xl mx-auto text-center mb-14 sm:mb-20">
-          <span className="inline-block text-xs font-bold tracking-[0.25em] uppercase text-[#cfaf82] mb-3">
-            Estrutura de Governança & Atuação
-          </span>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold axis-text-main leading-tight">
-            Os Três Pilares da{" "}
-            <span className="text-gold-gradient">AXIS Human Performance</span>
-          </h2>
-          <p className="mt-4 text-sm sm:text-base lg:text-lg axis-text-sub leading-relaxed">
-            Unimos inteligência comportamental, engenharia operacional e
-            tecnologia proprietária sob uma liderança complementar e orientada a
-            resultados.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="Estrutura de Governança & Atuação"
+          title="Os Três Pilares da"
+          highlight="AXIS Human Performance"
+          subtitle="Unimos inteligência comportamental, engenharia operacional e tecnologia proprietária sob uma liderança complementar e orientada a resultados."
+        />
 
         {/* 3 Pillars Grid (Responsive: 1 col Mobile, 2/3 cols Tablet/Desktop) */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
           {pillarsData.map((pillar) => (
             <article
               key={pillar.id}
-              className="pillar-card axis-surface rounded-3xl p-6 sm:p-8 lg:p-9 border border-[#cfaf82]/25 hover:border-[#cfaf82] transition-all duration-300 flex flex-col justify-between group"
+              className="pillar-card axis-surface rounded-3xl p-6 sm:p-8 lg:p-9 border border-[#cfaf82]/25 hover:border-[#cfaf82] transition-[border-color,box-shadow] duration-300 flex flex-col justify-between group"
             >
               <div>
                 {/* Top Number & Pillar Tag */}
@@ -93,7 +56,7 @@ const Pillars = () => {
 
                 {/* Leadership Badge */}
                 <div className="p-3.5 rounded-2xl bg-black/15 border border-white/10 mb-5 flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-full bg-gold-gradient text-black font-bold flex items-center justify-center shrink-0 text-sm">
+                  <div className="w-10 h-10 rounded-full bg-gold-gradient text-black font-bold flex items-center justify-center shrink-0 text-sm transition-transform duration-200 lg:group-hover:scale-105">
                     {pillar.leaderName.charAt(0)}
                   </div>
                   <div>
@@ -128,22 +91,11 @@ const Pillars = () => {
                 </div>
               </div>
 
-              {/* Quote & Action */}
+              {/* Quote */}
               <div className="pt-5 border-t border-white/10">
-                <blockquote className="text-xs italic axis-text-sub mb-5 border-l-2 border-[#cfaf82] pl-3">
+                <blockquote className="text-xs italic axis-text-sub border-l-2 border-[#cfaf82] pl-3">
                   &ldquo;{pillar.highlightQuote}&rdquo;
                 </blockquote>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    openDiagnosisModal(`Pilar ${pillar.number}: ${pillar.tag}`)
-                  }
-                  className="w-full py-3 px-5 rounded-full text-xs sm:text-sm font-semibold axis-surface hover:bg-[#cfaf82] hover:text-black transition-all duration-300 cursor-pointer flex items-center justify-center gap-2 border border-[#cfaf82]/40"
-                >
-                  <span>Consultar este Pilar</span>
-                  <span>→</span>
-                </button>
               </div>
             </article>
           ))}

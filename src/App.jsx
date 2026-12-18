@@ -9,19 +9,17 @@ import MaturityQuiz from "./components/MaturityQuiz";
 import Pillars from "./components/Pillars";
 import BeforeAfter from "./components/BeforeAfter";
 import Methodology from "./components/Methodology";
-import Performance from "./components/Performance";
-import Features from "./components/Features";
 import Highlights from "./components/Highlights";
 import ExecutiveFAQ from "./components/ExecutiveFAQ";
 import Footer from "./components/Footer";
 import DiagnosisModal from "./components/DiagnosisModal";
 import ScrollToTop from "./components/ScrollToTop";
-import useMacbookStore from "./store";
+import useAxisStore from "./store";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const App = () => {
-  const { theme } = useMacbookStore();
+  const { theme } = useAxisStore();
 
   useEffect(() => {
     const root = document.documentElement;
@@ -65,8 +63,6 @@ const App = () => {
       <Pillars />
       <BeforeAfter />
       <Methodology />
-      <Performance />
-      <Features />
       <Highlights />
       <ExecutiveFAQ />
       <Footer />

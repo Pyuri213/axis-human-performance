@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
 import { navLinks } from "../constants";
-import useMacbookStore from "../store";
+import useAxisStore from "../store";
+import MagneticButton from "./ui/MagneticButton";
 
 const NavBar = () => {
-  const { theme, toggleTheme, openDiagnosisModal } = useMacbookStore();
+  const { theme, toggleTheme, openDiagnosisModal } = useAxisStore();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -25,7 +26,7 @@ const NavBar = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,padding,box-shadow] duration-300 ${
         scrolled
           ? "axis-glass py-3 shadow-lg"
           : "bg-transparent py-4 sm:py-5"
@@ -41,7 +42,7 @@ const NavBar = () => {
           <img
             src="/brand/axis-symbol.svg"
             alt="Símbolo AXIS"
-            className="w-9 h-9 sm:w-10 sm:h-10 object-contain transition-transform duration-300 group-hover:scale-105"
+            className="w-9 h-9 sm:w-10 sm:h-10 object-contain transition-transform duration-300 lg:group-hover:scale-105"
           />
           <div className="flex flex-col">
             <span className="text-lg sm:text-xl font-bold tracking-[0.28em] text-gold-gradient leading-none">
@@ -83,12 +84,12 @@ const NavBar = () => {
             title={
               theme === "dark" ? "Mudar para Tema Claro" : "Mudar para Tema Escuro"
             }
-            className="p-2.5 rounded-full axis-surface hover:border-[#cfaf82]/60 transition-all duration-300 cursor-pointer flex items-center justify-center group"
+            className="p-2.5 rounded-full axis-surface hover:border-[#cfaf82]/60 transition-[border-color,background-color] duration-300 cursor-pointer flex items-center justify-center group"
           >
             {theme === "dark" ? (
               /* Sun Icon for switching to Light */
               <svg
-                className="w-4 h-4 sm:w-5 sm:h-5 text-[#cfaf82] group-hover:rotate-45 transition-transform duration-300"
+                className="w-4 h-4 sm:w-5 sm:h-5 text-[#cfaf82] lg:group-hover:rotate-45 transition-transform duration-300"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -103,7 +104,7 @@ const NavBar = () => {
             ) : (
               /* Moon Icon for switching to Dark */
               <svg
-                className="w-4 h-4 sm:w-5 sm:h-5 text-[#9a7a4f] group-hover:-rotate-12 transition-transform duration-300"
+                className="w-4 h-4 sm:w-5 sm:h-5 text-[#9a7a4f] lg:group-hover:-rotate-12 transition-transform duration-300"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -119,14 +120,14 @@ const NavBar = () => {
           </button>
 
           {/* Desktop & Tablet CTA */}
-          <button
+          <MagneticButton
             type="button"
             onClick={() => openDiagnosisModal("Diagnóstico Geral")}
-            className="hidden sm:inline-flex items-center gap-2 px-4 md:px-5 py-2 md:py-2.5 rounded-full text-xs md:text-sm font-semibold text-black bg-gold-gradient hover:brightness-110 transition-all duration-300 shadow-md cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-2 px-4 md:px-5 py-2 md:py-2.5 rounded-full text-xs md:text-sm font-semibold text-black bg-gold-gradient hover:brightness-110 shadow-md cursor-pointer group"
           >
             <span>Solicitar Diagnóstico</span>
             <svg
-              className="w-3.5 h-3.5"
+              className="w-3.5 h-3.5 transition-transform duration-200 lg:group-hover:translate-x-1"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -138,13 +139,19 @@ const NavBar = () => {
                 d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
               />
             </svg>
-          </button>
+          </MagneticButton>
 
           {/* Mobile Menu Hamburger Button */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Abrir Menu de Navegação"
+            aria-label={
+              mobileMenuOpen
+                ? "Fechar Menu de Navegação"
+                : "Abrir Menu de Navegação"
+            }
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
             className="lg:hidden p-2.5 rounded-xl axis-surface cursor-pointer"
           >
             {mobileMenuOpen ? (
@@ -182,7 +189,10 @@ const NavBar = () => {
 
       {/* Mobile & Tablet Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden axis-glass border-t border-white/10 px-6 py-6 t-drawer">
+        <div
+          id="mobile-nav-drawer"
+          className="lg:hidden axis-glass border-t border-white/10 px-6 py-6 t-drawer"
+        >
           <ul className="flex flex-col gap-4">
             {navLinks.map(({ label, href }) => (
               <li key={label}>
