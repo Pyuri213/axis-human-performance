@@ -10,9 +10,8 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          "vendor-react": ["react", "react-dom", "react-responsive", "zustand"],
+          "vendor-react": ["react", "react-dom", "zustand"],
           "vendor-gsap": ["gsap", "@gsap/react"],
-          "vendor-three": ["three", "@react-three/fiber", "@react-three/drei"],
         },
       },
     },

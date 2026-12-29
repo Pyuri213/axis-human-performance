@@ -22,6 +22,11 @@ const AnimatedCounter = ({ value, className = "" }) => {
       return;
     }
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.textContent = strVal;
+      return;
+    }
+
     const [, prefix, numStr, suffix] = match;
     const targetNum = parseFloat(numStr);
     const decimals = numStr.includes(".") ? numStr.split(".")[1].length : 0;
