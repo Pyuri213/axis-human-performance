@@ -1,279 +1,175 @@
-import { useRef, useState } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { methodologySteps, servicesSolutions } from "../constants";
+import { useState } from "react";
+import clsx from "clsx";
+import { methodologySteps } from "../constants";
 import useMacbookStore from "../store";
+import { IconArrowRight } from "./AxisIcons";
+
+const businessScenarios = [
+  {
+    id: "crescimento",
+    label: "Crescimento Desorganizado",
+    recommendedStep: 1,
+    pillar: "Pilar 02 · Operação & AXIS OS",
+    note: "Quando as vendas crescem, o foco imediato é Organizar processos antes de acelerar.",
+  },
+  {
+    id: "sobrecarga",
+    label: "Dono Sobrecarregado",
+    recommendedStep: 0,
+    pillar: "Pilar 01 + 02 · Diagnóstico & Delegação",
+    note: "Mapeamos o que depende de você e transferimos o controle para processos e indicadores.",
+  },
+  {
+    id: "equipe",
+    label: "Equipe em Conflito",
+    recommendedStep: 2,
+    pillar: "Pilar 01 · Comportamento & Liderança",
+    note: "Alinhamento de perfis, ajuste de funções e rituais para eliminar ruídos internos.",
+  },
+];
 
 const Methodology = () => {
-  const sectionRef = useRef(null);
   const [activeStep, setActiveStep] = useState(0);
+  const [activeScenario, setActiveScenario] = useState(null);
   const { openDiagnosisModal } = useMacbookStore();
+  const current = methodologySteps[activeStep];
+  const scenarioObj = businessScenarios.find((s) => s.id === activeScenario);
 
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".method-header",
-        { opacity: 0, y: 24, filter: "blur(8px)" },
-        {
-          opacity: 1,
-          y: 0,
-          filter: "blur(0px)",
-          duration: 0.85,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-          },
-        }
-      );
-
-      gsap.fromTo(
-        ".method-card",
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.7,
-          stagger: 0.12,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 75%",
-          },
-        }
-      );
-    },
-    { scope: sectionRef }
-  );
-
-  // Animate spotlight transition when activeStep changes
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".step-spotlight",
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }
-      );
-    },
-    { scope: sectionRef, dependencies: [activeStep] }
-  );
-
-  const progressPercentage = ((activeStep + 1) / methodologySteps.length) * 100;
+  const handleSelectScenario = (scenario) => {
+    setActiveScenario(scenario.id);
+    setActiveStep(scenario.recommendedStep);
+  };
 
   return (
-    <section
-      id="methodology"
-      ref={sectionRef}
-      className="py-20 sm:py-28 lg:py-36 relative"
-    >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="method-header max-w-3xl mx-auto text-center mb-14 sm:mb-20">
-          <span className="inline-block text-xs font-bold tracking-[0.25em] uppercase text-[#cfaf82] mb-3">
-            Metodologia Proprietária • Lógica Operacional
+    <div className="axis-surface rounded-2xl overflow-hidden">
+      {/* Compact Scenario Selector */}
+      <div className="p-5 sm:px-8 sm:py-5 axis-hairline-b bg-[var(--bg-subtle)]">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <span className="text-[10px] uppercase tracking-[0.18em] axis-text-muted font-semibold shrink-0">
+            Seu cenário hoje:
           </span>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold axis-text-main leading-tight">
-            O que acontece quando sua empresa{" "}
-            <span className="text-gold-gradient">contrata a AXIS?</span>
-          </h2>
-          <p className="mt-4 text-sm sm:text-base lg:text-lg axis-text-sub leading-relaxed">
-            Seguimos uma engrenagem disciplinada de 6 etapas para transformar
-            diagnóstico em organização real, execução assistida e escala
-            tecnológica.
-          </p>
-        </div>
-
-        {/* Animated Light Pulse Track Connecting All 6 Steps (Desktop & Tablet) */}
-        <div className="hidden md:block mb-8">
-          <div className="relative h-1.5 w-full rounded-full bg-white/10 overflow-hidden mb-5">
-            {/* Active Progress Fill */}
-            <div
-              className="h-full bg-gold-gradient transition-all duration-500 ease-out rounded-full relative"
-              style={{ width: `${progressPercentage}%` }}
-            />
-            {/* Continuous Travelling Light Pulse */}
-            <div className="absolute inset-y-0 w-1/4 bg-gradient-to-r from-transparent via-white/70 to-transparent animate-pulse-beam" />
-          </div>
-
-          <div className="grid grid-cols-6 gap-3">
-            {methodologySteps.map((item, index) => {
-              const isSelected = activeStep === index;
-              const isCompleted = index <= activeStep;
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            {businessScenarios.map((scenario) => {
+              const isSelected = activeScenario === scenario.id;
               return (
                 <button
-                  key={item.step}
+                  key={scenario.id}
                   type="button"
-                  onClick={() => setActiveStep(index)}
-                  className={`p-4 rounded-2xl text-left transition-all duration-300 cursor-pointer border ${
+                  onClick={() => handleSelectScenario(scenario)}
+                  className={clsx(
+                    "min-h-[40px] sm:min-h-[34px] px-4 py-2 sm:py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer whitespace-nowrap shrink-0 border",
                     isSelected
-                      ? "bg-gold-gradient text-black border-transparent shadow-xl scale-[1.03]"
-                      : isCompleted
-                      ? "axis-surface axis-text-main border-[#cfaf82]/50"
-                      : "axis-surface axis-text-main hover:border-[#cfaf82]/40 opacity-75 hover:opacity-100"
-                  }`}
+                      ? "bg-[var(--cta-bg)] text-[var(--cta-text)] border-transparent"
+                      : "axis-btn-secondary"
+                  )}
                 >
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`text-xs font-bold tracking-widest ${
-                        isSelected ? "text-black/75" : "text-[#cfaf82]"
-                      }`}
-                    >
-                      ETAPA {item.step}
-                    </span>
-                    <span
-                      className={`w-2 h-2 rounded-full ${
-                        isSelected
-                          ? "bg-black animate-ping"
-                          : isCompleted
-                          ? "bg-[#cfaf82]"
-                          : "bg-white/20"
-                      }`}
-                    />
-                  </div>
-                  <span className="block text-base lg:text-lg font-bold mt-1">
-                    {item.verb}
-                  </span>
+                  {scenario.label}
                 </button>
               );
             })}
           </div>
         </div>
+        {scenarioObj && (
+          <p className="mt-3 text-xs sm:text-sm axis-text-sub animate-soft-reveal">
+            <span className="axis-accent font-semibold">
+              {scenarioObj.pillar}:
+            </span>{" "}
+            {scenarioObj.note}
+          </p>
+        )}
+      </div>
 
-        {/* Highlighted Step Spotlight (Desktop & Tablet) */}
-        <div className="step-spotlight hidden md:flex axis-surface rounded-3xl p-8 lg:p-10 border border-[#cfaf82]/35 mb-14 items-center justify-between gap-8">
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-3 mb-3">
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#cfaf82] text-black">
-                ETAPA {methodologySteps[activeStep].step} DE 06
-              </span>
-              <span className="text-sm font-semibold text-[#cfaf82] uppercase tracking-wider">
-                {methodologySteps[activeStep].verb}
-              </span>
-            </div>
-            <h3 className="text-2xl lg:text-3xl font-bold axis-text-main mb-3">
-              {methodologySteps[activeStep].title}
-            </h3>
-            <p className="text-base axis-text-sub leading-relaxed">
-              {methodologySteps[activeStep].description}
-            </p>
-          </div>
-
-          <div className="shrink-0 p-6 rounded-2xl bg-black/20 border border-[#cfaf82]/25 min-w-[270px]">
-            <span className="block text-[10px] uppercase tracking-[0.2em] text-[#cfaf82] font-bold">
-              Entregável Chave
-            </span>
-            <p className="text-base font-bold axis-text-main mt-1.5 mb-4">
-              {methodologySteps[activeStep].deliverable}
-            </p>
-            <button
-              type="button"
-              onClick={() =>
-                openDiagnosisModal(
-                  `Etapa ${methodologySteps[activeStep].verb} - Metodologia AXIS`
-                )
-              }
-              className="w-full py-2.5 px-4 rounded-full text-xs font-semibold text-black bg-gold-gradient hover:brightness-110 transition-all cursor-pointer"
-            >
-              Iniciar por esta Etapa →
-            </button>
-          </div>
-        </div>
-
-        {/* Complete 6-Step Grid (Always visible on Mobile, and as complete overview on Desktop/Tablet) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+      {/* 6-Step Split View */}
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        {/* Steps List */}
+        <div
+          className="lg:col-span-5 divide-y divide-[var(--border-hairline)] axis-hairline-b lg:border-b-0 lg:border-r lg:border-[var(--border-hairline)]"
+          role="tablist"
+          aria-label="Etapas da metodologia"
+        >
           {methodologySteps.map((item, idx) => {
             const isSelected = activeStep === idx;
             return (
-              <div
+              <button
                 key={item.step}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
                 onClick={() => setActiveStep(idx)}
-                className={`method-card axis-surface rounded-3xl p-6 sm:p-7 border transition-all duration-300 cursor-pointer flex flex-col justify-between hover:-translate-y-1 ${
+                className={`w-full min-h-[52px] px-5 sm:px-7 py-3.5 flex items-center justify-between gap-4 text-left transition-colors cursor-pointer ${
                   isSelected
-                    ? "border-[#cfaf82] shadow-[0_0_25px_rgba(207,175,130,0.15)]"
-                    : "border-white/10 hover:border-[#cfaf82]/60"
+                    ? "bg-[var(--bg-subtle)]"
+                    : "hover:bg-[var(--bg-subtle)]"
                 }`}
               >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-bold tracking-[0.2em] uppercase text-[#cfaf82]">
-                      PASSO {item.step}
-                    </span>
-                    <span className="px-3 py-0.5 rounded-full text-xs font-semibold bg-[#cfaf82]/15 text-[#cfaf82]">
-                      {item.verb}
-                    </span>
-                  </div>
-                  <h4 className="text-lg sm:text-xl font-bold axis-text-main mb-2.5">
-                    {item.title}
-                  </h4>
-                  <p className="text-xs sm:text-sm axis-text-sub leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-
-                <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
-                  <span className="axis-text-muted">Entrega:</span>
-                  <span className="font-semibold text-[#cfaf82]">
-                    {item.deliverable}
+                <div className="flex items-baseline gap-3.5">
+                  <span
+                    className={`text-xs font-semibold tabular-nums ${
+                      isSelected ? "axis-accent" : "axis-text-muted"
+                    }`}
+                  >
+                    {item.step}
+                  </span>
+                  <span
+                    className={`text-base font-semibold transition-colors ${
+                      isSelected ? "axis-text-main" : "axis-text-sub"
+                    }`}
+                  >
+                    {item.verb}
                   </span>
                 </div>
-              </div>
+                <IconArrowRight
+                  className={`w-4 h-4 transition-all ${
+                    isSelected
+                      ? "axis-accent opacity-100"
+                      : "axis-text-muted opacity-30"
+                  }`}
+                />
+              </button>
             );
           })}
         </div>
 
-        {/* Solutions & Business Model Section */}
-        <div className="mt-20 sm:mt-28">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="inline-block text-xs font-bold tracking-[0.22em] uppercase text-[#cfaf82] mb-2">
-              Soluções & Modelos de Atuação
-            </span>
-            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold axis-text-main">
-              Como a AXIS estrutura o crescimento do seu negócio
+        {/* Active Step Detail */}
+        <div
+          key={current.step}
+          className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between animate-soft-reveal"
+        >
+          <div>
+            <p className="axis-eyebrow !text-[10px] mb-3">
+              Etapa {current.step} de 06 · {current.verb}
+            </p>
+            <h3 className="text-xl sm:text-2xl font-semibold axis-text-main leading-snug mb-3">
+              {current.title}
             </h3>
+            <p className="text-sm sm:text-base axis-text-sub leading-relaxed">
+              {current.description}
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {servicesSolutions.map((sol) => (
-              <div
-                key={sol.title}
-                className="axis-surface rounded-3xl p-6 sm:p-8 border border-[#cfaf82]/20 hover:border-[#cfaf82]/60 hover:-translate-y-1 transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#cfaf82]">
-                    {sol.category}
-                  </span>
-                  <h4 className="text-xl sm:text-2xl font-bold axis-text-main mt-1 mb-3">
-                    {sol.title}
-                  </h4>
-                  <p className="text-xs sm:text-sm axis-text-sub leading-relaxed mb-5">
-                    {sol.description}
-                  </p>
-                  <ul className="space-y-2 mb-6">
-                    {sol.items.map((point) => (
-                      <li
-                        key={point}
-                        className="flex items-center gap-2.5 text-xs sm:text-sm axis-text-main"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#cfaf82]" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => openDiagnosisModal(sol.title)}
-                  className="self-start px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-black bg-gold-gradient hover:brightness-110 transition-all cursor-pointer"
-                >
-                  Solicitar Proposta Executiva →
-                </button>
-              </div>
-            ))}
+          <div className="mt-8 pt-5 axis-hairline-t flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.18em] axis-text-muted">
+                Entregável Chave
+              </p>
+              <p className="text-sm font-semibold axis-text-main mt-0.5">
+                {current.deliverable}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                openDiagnosisModal(`Etapa ${current.verb} — Metodologia AXIS`)
+              }
+              className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold axis-btn-primary inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
+            >
+              <span>Iniciar nesta etapa</span>
+              <IconArrowRight className="w-4 h-4" />
+            </button>
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 

@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import useMacbookStore from "../store";
+import AxisSymbol from "./AxisSymbol";
+import { IconClose, IconCheck, IconArrowRight } from "./AxisIcons";
 
 const DiagnosisModal = () => {
   const { isDiagnosisModalOpen, closeDiagnosisModal, diagnosisPreset } =
@@ -53,52 +55,53 @@ const DiagnosisModal = () => {
     return `https://wa.me/5544999999999?text=${encodeURIComponent(text)}`;
   };
 
+  const inputClass =
+    "w-full min-h-[46px] px-4 py-2.5 rounded-xl axis-elevated axis-text-main text-base sm:text-sm focus:outline-none focus:border-[var(--gold-primary)] transition-colors";
+
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-md overflow-y-auto"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 axis-overlay backdrop-blur-md overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
+      onClick={closeDiagnosisModal}
     >
-      <div className="axis-surface w-full max-w-2xl rounded-3xl p-6 sm:p-8 lg:p-10 border border-[#cfaf82]/40 relative my-auto max-h-[92vh] overflow-y-auto">
-        {/* Close Button */}
+      <div
+        className="axis-surface w-full max-w-2xl rounded-2xl p-5 sm:p-8 relative my-auto max-h-[92vh] overflow-y-auto animate-soft-reveal"
+        onClick={(e) => e.stopPropagation()}
+      >
         <button
           type="button"
           onClick={closeDiagnosisModal}
           aria-label="Fechar modal"
-          className="absolute top-5 right-5 w-9 h-9 rounded-full axis-surface flex items-center justify-center axis-text-main hover:border-[#cfaf82] cursor-pointer"
+          className="absolute top-4 right-4 w-9 h-9 rounded-full axis-btn-secondary flex items-center justify-center cursor-pointer"
         >
-          ✕
+          <IconClose className="w-4 h-4" />
         </button>
 
         {!submitted ? (
           <>
-            <div className="flex items-center gap-3 mb-4">
-              <img
-                src="/brand/axis-symbol.svg"
-                alt="AXIS"
-                className="w-8 h-8 object-contain"
-              />
-              <span className="text-xs font-bold tracking-[0.22em] uppercase text-[#cfaf82]">
-                Atendimento Executivo • Maringá / PR & Brasil
+            <div className="flex items-center gap-2.5 mb-3">
+              <AxisSymbol className="w-6 h-6" />
+              <span className="axis-eyebrow !text-[10px]">
+                Atendimento Executivo · Maringá / PR
               </span>
             </div>
 
             <h3
               id="modal-title"
-              className="text-xl sm:text-2xl lg:text-3xl font-bold axis-text-main"
+              className="text-xl sm:text-2xl font-semibold axis-text-main pr-10"
             >
-              Diagnóstico de Maturidade Empresarial AXIS
+              Diagnóstico de Maturidade Empresarial
             </h3>
-            <p className="text-xs sm:text-sm axis-text-sub mt-1.5 mb-6">
-              Preencha os dados da sua organização para estruturarmos uma
-              análise preliminar de Pessoas, Processos e Tecnologia.
+            <p className="text-xs sm:text-sm axis-text-sub mt-1.5 mb-5 leading-relaxed">
+              Preencha os dados para estruturarmos sua análise preliminar.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider axis-text-muted mb-1.5">
+                  <label className="block text-[10px] font-semibold uppercase tracking-[0.16em] axis-text-muted mb-1.5">
                     Seu Nome *
                   </label>
                   <input
@@ -109,12 +112,12 @@ const DiagnosisModal = () => {
                       setFormData({ ...formData, name: e.target.value })
                     }
                     placeholder="Ex: João Silva"
-                    className="w-full px-4 py-3 rounded-xl axis-surface axis-text-main text-sm focus:outline-none focus:border-[#cfaf82]"
+                    className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider axis-text-muted mb-1.5">
+                  <label className="block text-[10px] font-semibold uppercase tracking-[0.16em] axis-text-muted mb-1.5">
                     Empresa *
                   </label>
                   <input
@@ -125,14 +128,14 @@ const DiagnosisModal = () => {
                       setFormData({ ...formData, company: e.target.value })
                     }
                     placeholder="Nome da sua empresa"
-                    className="w-full px-4 py-3 rounded-xl axis-surface axis-text-main text-sm focus:outline-none focus:border-[#cfaf82]"
+                    className={inputClass}
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider axis-text-muted mb-1.5">
+                  <label className="block text-[10px] font-semibold uppercase tracking-[0.16em] axis-text-muted mb-1.5">
                     Seu Cargo
                   </label>
                   <select
@@ -140,7 +143,7 @@ const DiagnosisModal = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, role: e.target.value })
                     }
-                    className="w-full px-4 py-3 rounded-xl axis-surface axis-text-main text-sm focus:outline-none focus:border-[#cfaf82]"
+                    className={inputClass}
                   >
                     <option value="Sócio / Proprietário">
                       Sócio / Proprietário
@@ -158,7 +161,7 @@ const DiagnosisModal = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider axis-text-muted mb-1.5">
+                  <label className="block text-[10px] font-semibold uppercase tracking-[0.16em] axis-text-muted mb-1.5">
                     Porte da Equipe
                   </label>
                   <select
@@ -166,7 +169,7 @@ const DiagnosisModal = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, teamSize: e.target.value })
                     }
-                    className="w-full px-4 py-3 rounded-xl axis-surface axis-text-main text-sm focus:outline-none focus:border-[#cfaf82]"
+                    className={inputClass}
                   >
                     <option value="Até 10 colaboradores">
                       Até 10 colaboradores
@@ -186,7 +189,7 @@ const DiagnosisModal = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider axis-text-muted mb-1.5">
+                  <label className="block text-[10px] font-semibold uppercase tracking-[0.16em] axis-text-muted mb-1.5">
                     WhatsApp Corporativo *
                   </label>
                   <input
@@ -197,12 +200,12 @@ const DiagnosisModal = () => {
                       setFormData({ ...formData, whatsapp: e.target.value })
                     }
                     placeholder="(44) 99999-9999"
-                    className="w-full px-4 py-3 rounded-xl axis-surface axis-text-main text-sm focus:outline-none focus:border-[#cfaf82]"
+                    className={`${inputClass} tabular-nums`}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider axis-text-muted mb-1.5">
+                  <label className="block text-[10px] font-semibold uppercase tracking-[0.16em] axis-text-muted mb-1.5">
                     Frente Prioritária
                   </label>
                   <input
@@ -211,59 +214,59 @@ const DiagnosisModal = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, bottleneck: e.target.value })
                     }
-                    className="w-full px-4 py-3 rounded-xl axis-surface axis-text-main text-sm focus:outline-none focus:border-[#cfaf82]"
+                    className={inputClass}
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider axis-text-muted mb-1.5">
-                  Principais Desafios ou Gargalos Atuais (Opcional)
+                <label className="block text-[10px] font-semibold uppercase tracking-[0.16em] axis-text-muted mb-1.5">
+                  Cenário Atual (Opcional)
                 </label>
                 <textarea
-                  rows={3}
+                  rows={2}
                   value={formData.notes}
                   onChange={(e) =>
                     setFormData({ ...formData, notes: e.target.value })
                   }
-                  placeholder="Conte brevemente sobre o momento da empresa (ex: processos centralizados no dono, alinhamento de líderes, necessidade de indicadores)..."
-                  className="w-full px-4 py-3 rounded-xl axis-surface axis-text-main text-sm focus:outline-none focus:border-[#cfaf82]"
+                  placeholder="Descreva brevemente o momento da empresa..."
+                  className={inputClass}
                 />
               </div>
 
-              <div className="pt-3 flex flex-col sm:flex-row items-center justify-end gap-3">
+              <div className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={closeDiagnosisModal}
-                  className="w-full sm:w-auto px-6 py-3 rounded-full text-xs sm:text-sm font-semibold axis-surface axis-text-sub cursor-pointer"
+                  className="min-h-[44px] px-6 rounded-full text-xs sm:text-sm font-medium axis-btn-secondary cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="w-full sm:w-auto px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold text-black bg-gold-gradient hover:brightness-110 transition-all cursor-pointer shadow-lg"
+                  className="min-h-[44px] px-7 rounded-full text-xs sm:text-sm font-semibold axis-btn-primary inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  Gerar Protocolo de Diagnóstico →
+                  <span>Gerar protocolo</span>
+                  <IconArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </form>
           </>
         ) : (
           <div className="text-center py-6">
-            <div className="w-16 h-16 rounded-full bg-[#cfaf82]/20 text-[#cfaf82] flex items-center justify-center mx-auto mb-5 text-2xl font-bold">
-              ✓
+            <div className="w-12 h-12 rounded-full axis-elevated axis-accent flex items-center justify-center mx-auto mb-4">
+              <IconCheck className="w-5 h-5" />
             </div>
-            <h3 className="text-2xl font-bold axis-text-main mb-2">
-              Solicitação de Diagnóstico Estruturada!
+            <h3 className="text-2xl font-semibold axis-text-main mb-2">
+              Protocolo estruturado
             </h3>
-            <p className="text-sm axis-text-sub max-w-md mx-auto mb-6">
+            <p className="text-sm axis-text-sub max-w-md mx-auto mb-5 leading-relaxed">
               Os dados de{" "}
               <strong className="axis-text-main">{formData.company}</strong>{" "}
-              foram preparados para a diretoria de operações da AXIS (Andriely —
-              COO).
+              estão prontos para envio à diretoria de operações (Andriely — COO).
             </p>
 
-            <div className="p-4 rounded-2xl bg-black/20 border border-white/10 text-left text-xs space-y-1.5 mb-6 max-w-md mx-auto axis-text-sub">
+            <div className="p-4 rounded-xl axis-elevated text-left text-xs space-y-1.5 mb-6 max-w-md mx-auto axis-text-sub">
               <p>
                 <strong className="axis-text-main">Responsável:</strong>{" "}
                 {formData.name} ({formData.role})
@@ -278,19 +281,20 @@ const DiagnosisModal = () => {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
               <a
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-7 py-3.5 rounded-full text-sm font-bold text-black bg-gold-gradient hover:brightness-110 transition-all shadow-lg"
+                className="min-h-[44px] px-7 py-2.5 rounded-full text-sm font-semibold axis-btn-primary inline-flex items-center justify-center gap-2"
               >
-                Enviar Direto pelo WhatsApp Comercial →
+                <span>Enviar pelo WhatsApp</span>
+                <IconArrowRight className="w-4 h-4" />
               </a>
               <button
                 type="button"
                 onClick={closeDiagnosisModal}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-full text-sm font-semibold axis-surface axis-text-main cursor-pointer"
+                className="min-h-[44px] px-6 py-2.5 rounded-full text-sm font-medium axis-btn-secondary cursor-pointer"
               >
                 Concluir
               </button>
@@ -303,4 +307,3 @@ const DiagnosisModal = () => {
 };
 
 export default DiagnosisModal;
-

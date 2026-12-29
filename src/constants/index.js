@@ -1,11 +1,8 @@
 const navLinks = [
-  { label: "Conceito", href: "#showcase" },
-  { label: "Diagnóstico", href: "#product-viewer" },
-  { label: "Auto-Avaliação", href: "#maturity-quiz" },
-  { label: "Pilares", href: "#pillars" },
-  { label: "Metodologia", href: "#methodology" },
-  { label: "Diferenciais", href: "#highlights" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Sistema", sectionId: "sistema", hub: "system", tab: "radar" },
+  { label: "Estratégia", sectionId: "estrategia", hub: "strategy", tab: "pilares" },
+  { label: "Auto-Avaliação", sectionId: "sistema", hub: "system", tab: "avaliacao" },
+  { label: "FAQ", sectionId: "faq", hub: null, tab: null },
 ];
 
 const companyInfo = {
@@ -575,11 +572,11 @@ const executiveFaqs = [
 ];
 
 const footerLinks = [
-  { label: "Diagnóstico Empresarial", href: "#showcase" },
-  { label: "Auto-Avaliação Online", href: "#maturity-quiz" },
-  { label: "Os 3 Pilares", href: "#pillars" },
-  { label: "Metodologia AXIS", href: "#methodology" },
-  { label: "Perguntas Frequentes", href: "#faq" },
+  { label: "Radar 5 Eixos", sectionId: "sistema", hub: "system", tab: "radar" },
+  { label: "Entregáveis Reais", sectionId: "sistema", hub: "system", tab: "entregaveis" },
+  { label: "Auto-Avaliação (60s)", sectionId: "sistema", hub: "system", tab: "avaliacao" },
+  { label: "Pilares & Metodologia", sectionId: "estrategia", hub: "strategy", tab: "pilares" },
+  { label: "Perguntas Frequentes", sectionId: "faq", hub: null, tab: null },
 ];
 
 export {

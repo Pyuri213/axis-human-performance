@@ -1,113 +1,102 @@
 import { companyInfo, footerLinks } from "../constants";
 import useMacbookStore from "../store";
+import AxisSymbol from "./AxisSymbol";
+import { IconArrowRight } from "./AxisIcons";
 
 const Footer = () => {
-  const { openDiagnosisModal } = useMacbookStore();
+  const { openDiagnosisModal, navigateToHub } = useMacbookStore();
+
+  const handleLink = (link) => {
+    if (link.hub) {
+      navigateToHub(link.sectionId, link.hub, link.tab);
+    } else {
+      document
+        .getElementById(link.sectionId)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   return (
-    <footer
-      id="footer"
-      className="border-t border-white/10 pt-14 pb-10 mt-10 relative"
-    >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-          {/* Col 1: Brand & Identity */}
+    <footer id="footer" className="axis-hairline-t pt-12 pb-8">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 axis-hairline-b">
+          {/* Col 1: Brand & Legal */}
           <div className="lg:col-span-5">
-            <div className="flex items-center gap-3.5 mb-4">
-              <img
-                src="/brand/axis-symbol.svg"
-                alt="AXIS Logo"
-                className="w-11 h-11 object-contain"
-              />
+            <div className="flex items-center gap-2.5 mb-3">
+              <AxisSymbol className="w-8 h-8" />
               <div>
-                <span className="block text-xl font-bold tracking-[0.28em] text-gold-gradient leading-none">
+                <span className="block text-base font-semibold tracking-[0.26em] axis-text-main leading-none">
                   ΛXIS
                 </span>
-                <span className="block text-[10px] tracking-[0.2em] uppercase axis-text-muted mt-1">
+                <span className="block text-[9px] tracking-[0.18em] uppercase axis-text-muted mt-1">
                   Human Performance Diagnostic System
                 </span>
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm axis-text-sub max-w-md leading-relaxed mb-5">
-              Transformamos empresas em negócios organizados, eficientes e
-              preparados para crescer através da integração entre Pessoas,
-              Estratégia, Processos e Tecnologia.
-            </p>
-
-            <div className="text-xs axis-text-muted space-y-1">
-              <p>
-                <strong className="axis-text-main">Razão Social:</strong>{" "}
+            <div className="text-xs axis-text-muted space-y-1 tabular-nums mt-4">
+              <p className="axis-text-main font-medium">
                 {companyInfo.razaoSocial}
               </p>
-              <p>
-                <strong className="axis-text-main">CNPJ:</strong>{" "}
-                {companyInfo.cnpj}
-              </p>
-              <p>
-                <strong className="axis-text-main">Sede:</strong>{" "}
-                {companyInfo.sede}
-              </p>
+              <p>CNPJ {companyInfo.cnpj} · {companyInfo.sede}</p>
             </div>
           </div>
 
           {/* Col 2: Navigation */}
           <div className="lg:col-span-3">
-            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-[#cfaf82] mb-4">
-              Navegação Executiva
-            </h4>
-            <ul className="space-y-2.5 text-xs sm:text-sm">
-              {footerLinks.map(({ label, href }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    className="axis-text-sub hover:text-[#cfaf82] transition-colors"
+            <p className="axis-eyebrow !text-[10px] mb-3">Navegação</p>
+            <ul className="space-y-2 text-sm">
+              {footerLinks.map((link) => (
+                <li key={link.label}>
+                  <button
+                    type="button"
+                    onClick={() => handleLink(link)}
+                    className="axis-text-sub hover:text-[var(--gold-primary)] transition-colors cursor-pointer"
                   >
-                    {label}
-                  </a>
+                    {link.label}
+                  </button>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Col 3: Governance & Leadership */}
+          {/* Col 3: Governance */}
           <div className="lg:col-span-4">
-            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-[#cfaf82] mb-4">
-              Diretoria & Governança
-            </h4>
-            <ul className="space-y-2.5 text-xs sm:text-sm axis-text-sub mb-6">
+            <p className="axis-eyebrow !text-[10px] mb-3">Diretoria</p>
+            <ul className="space-y-1.5 text-sm axis-text-sub mb-5">
               <li>
-                <strong className="axis-text-main">Michele Mattos</strong> — CEO
-                & Diagnóstico Comportamental
+                <span className="axis-text-main font-medium">
+                  Michele Mattos
+                </span>{" "}
+                — CEO
               </li>
               <li>
-                <strong className="axis-text-main">Andriely</strong> — COO /
-                Operações, Processos & Comercial
+                <span className="axis-text-main font-medium">Andriely</span> —
+                COO / Operações
               </li>
               <li>
-                <strong className="axis-text-main">Pablo</strong> — CTO /
-                Tecnologia & Plataforma AXIS
+                <span className="axis-text-main font-medium">Pablo</span> — CTO
+                / Tecnologia
               </li>
             </ul>
 
             <button
               type="button"
               onClick={() => openDiagnosisModal("Contato via Rodapé")}
-              className="px-6 py-2.5 rounded-full text-xs font-bold text-black bg-gold-gradient hover:brightness-110 transition-all cursor-pointer"
+              className="text-xs font-semibold axis-accent hover:underline underline-offset-4 inline-flex items-center gap-1.5 cursor-pointer"
             >
-              Falar com a Diretoria Comercial →
+              <span>Falar com a diretoria</span>
+              <IconArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
 
-        {/* Bottom Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs axis-text-muted">
-          <p>
-            © {new Date().getFullYear()} {companyInfo.razaoSocial} Todos os
-            direitos reservados.
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs axis-text-muted">
+          <p className="tabular-nums">
+            © {new Date().getFullYear()} {companyInfo.razaoSocial}
           </p>
-          <p className="tracking-wider uppercase text-[11px] text-[#cfaf82]">
-            ESTRATÉGIA • TECNOLOGIA • CRESCIMENTO
+          <p className="tracking-[0.2em] uppercase text-[10px] axis-accent">
+            Estratégia · Tecnologia · Crescimento
           </p>
         </div>
       </div>

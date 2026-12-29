@@ -1,34 +1,11 @@
-import { useState, useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
+import { useState } from "react";
 import { executiveFaqs } from "../constants";
 import useMacbookStore from "../store";
+import { IconPlus, IconMinus, IconArrowRight } from "./AxisIcons";
 
 const ExecutiveFAQ = () => {
   const [openIndex, setOpenIndex] = useState(0);
-  const sectionRef = useRef(null);
   const { openDiagnosisModal } = useMacbookStore();
-
-  useGSAP(
-    () => {
-      gsap.fromTo(
-        ".faq-item",
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.65,
-          stagger: 0.1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-          },
-        }
-      );
-    },
-    { scope: sectionRef }
-  );
 
   const toggleFaq = (idx) => {
     setOpenIndex(openIndex === idx ? -1 : idx);
@@ -37,84 +14,80 @@ const ExecutiveFAQ = () => {
   return (
     <section
       id="faq"
-      ref={sectionRef}
-      className="py-20 sm:py-28 relative overflow-hidden"
+      className="py-14 sm:py-20 lg:py-24 axis-hairline-t scroll-mt-16"
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-        {/* Header */}
-        <div className="text-center mb-12 sm:mb-16">
-          <span className="inline-block text-xs font-bold tracking-[0.25em] uppercase text-[#cfaf82] mb-3">
-            Esclarecimentos Estratégicos • FAQ Executivo
-          </span>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold axis-text-main leading-tight">
-            Perguntas Frequentes de{" "}
-            <span className="text-gold-gradient">Sócios e Diretores</span>
-          </h2>
-          <p className="mt-3 text-sm sm:text-base axis-text-sub">
-            Entenda como a AXIS atua na prática dentro da sua organização.
-          </p>
-        </div>
-
-        {/* Accordion List */}
-        <div className="space-y-3.5">
-          {executiveFaqs.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div
-                key={faq.question}
-                className={`faq-item axis-surface rounded-2xl border transition-all duration-300 ${
-                  isOpen
-                    ? "border-[#cfaf82]/60"
-                    : "border-white/10 hover:border-[#cfaf82]/35"
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleFaq(idx)}
-                  aria-expanded={isOpen}
-                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer"
-                >
-                  <span className="text-sm sm:text-lg font-bold axis-text-main leading-snug">
-                    {faq.question}
-                  </span>
-                  <span
-                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 font-bold text-sm ${
-                      isOpen
-                        ? "bg-gold-gradient text-black rotate-45"
-                        : "bg-white/5 text-[#cfaf82]"
-                    }`}
-                  >
-                    +
-                  </span>
-                </button>
-
-                {isOpen && (
-                  <div className="px-5 sm:px-6 pb-6 pt-1 border-t border-white/10 text-xs sm:text-base axis-text-sub leading-relaxed">
-                    {faq.answer}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Bottom Direct Question Box */}
-        <div className="mt-10 p-6 sm:p-8 rounded-3xl axis-surface border border-[#cfaf82]/30 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div>
-            <h4 className="text-base sm:text-lg font-bold axis-text-main">
-              Possui uma demanda específica na sua empresa?
-            </h4>
-            <p className="text-xs sm:text-sm axis-text-sub mt-0.5">
-              Converse diretamente com nossa Diretoria de Operações para uma
-              avaliação personalizada.
+      <div className="container mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+          {/* Left Intro */}
+          <div className="lg:col-span-4">
+            <p className="axis-eyebrow mb-2.5">Dúvidas Frequentes</p>
+            <h2 className="text-2xl sm:text-4xl font-semibold tracking-[-0.02em] leading-[1.1] axis-text-main">
+              Perguntas de{" "}
+              <span className="font-editorial italic font-normal text-gold-gradient">
+                sócios e diretores.
+              </span>
+            </h2>
+            <p className="mt-3 text-sm axis-text-sub leading-relaxed">
+              Respostas diretas sobre como a AXIS atua dentro da sua empresa.
             </p>
           </div>
+
+          {/* Right Hairline Accordion */}
+          <div className="lg:col-span-8 axis-hairline-t border-b border-[var(--border-hairline)] divide-y divide-[var(--border-hairline)]">
+            {executiveFaqs.map((faq, idx) => {
+              const isOpen = openIndex === idx;
+              return (
+                <div key={faq.question}>
+                  <button
+                    type="button"
+                    onClick={() => toggleFaq(idx)}
+                    aria-expanded={isOpen}
+                    className="w-full min-h-[56px] py-4 sm:py-5 text-left flex items-center justify-between gap-4 cursor-pointer group"
+                  >
+                    <span className="text-sm sm:text-base font-medium axis-text-main group-hover:text-[var(--gold-primary)] transition-colors leading-snug">
+                      {faq.question}
+                    </span>
+                    <span className="axis-accent shrink-0">
+                      {isOpen ? (
+                        <IconMinus className="w-4 h-4" />
+                      ) : (
+                        <IconPlus className="w-4 h-4" />
+                      )}
+                    </span>
+                  </button>
+
+                  {isOpen && (
+                    <div className="pb-5 pr-6 text-sm axis-text-sub leading-relaxed animate-soft-reveal">
+                      {faq.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Integrated Final Executive CTA */}
+        <div className="mt-14 sm:mt-16 axis-surface rounded-2xl p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div className="max-w-2xl">
+            <p className="axis-eyebrow !text-[10px] mb-2">
+              Próximo Passo Estratégico
+            </p>
+            <h3 className="text-xl sm:text-3xl font-semibold axis-text-main leading-tight">
+              Substitua o improviso por{" "}
+              <span className="font-editorial italic font-normal text-gold-gradient">
+                inteligência empresarial.
+              </span>
+            </h3>
+          </div>
+
           <button
             type="button"
-            onClick={() => openDiagnosisModal("Dúvida Executiva - FAQ")}
-            className="w-full sm:w-auto shrink-0 px-6 py-3 rounded-full text-xs sm:text-sm font-bold text-black bg-gold-gradient hover:brightness-110 transition-all cursor-pointer"
+            onClick={() => openDiagnosisModal("CTA Final — Diagnóstico Completo")}
+            className="w-full sm:w-auto self-start lg:self-auto shrink-0 min-h-[46px] px-7 py-3 rounded-full text-sm font-semibold axis-btn-primary inline-flex items-center justify-center gap-2 cursor-pointer"
           >
-            Falar com Especialista →
+            <span>Agendar Diagnóstico</span>
+            <IconArrowRight className="w-4 h-4" />
           </button>
         </div>
       </div>

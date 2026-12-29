@@ -18,28 +18,27 @@ const applyThemeToDOM = (theme) => {
 };
 
 const useMacbookStore = create((set, get) => ({
-  // Hardware finish & 3D properties
-  color: "#1e1e22",
-  setColor: (color) => set({ color }),
-
-  scale: 0.08,
-  setScale: (scale) => set({ scale }),
-
-  texture: "/videos/feature-1.mp4",
-  setTexture: (texture) => set({ texture }),
-
   // Active AXIS Platform Module ("humano" | "processos" | "cockpit")
   activeModule: "humano",
-  setActiveModule: (moduleId) => {
-    const moduleTextures = {
-      humano: "/videos/feature-1.mp4",
-      processos: "/videos/feature-2.mp4",
-      cockpit: "/videos/feature-4.mp4",
-    };
-    set({
-      activeModule: moduleId,
-      texture: moduleTextures[moduleId] || "/videos/feature-1.mp4",
-    });
+  setActiveModule: (moduleId) => set({ activeModule: moduleId }),
+
+  // Hub Tabs (keeps full site compact while preserving 100% of features)
+  activeSystemTab: "radar", // "radar" | "entregaveis" | "avaliacao"
+  setActiveSystemTab: (tab) => set({ activeSystemTab: tab }),
+
+  activeStrategyTab: "pilares", // "pilares" | "metodo" | "comparativo"
+  setActiveStrategyTab: (tab) => set({ activeStrategyTab: tab }),
+
+  navigateToHub: (sectionId, hub, tab) => {
+    if (hub === "system" && tab) set({ activeSystemTab: tab });
+    if (hub === "strategy" && tab) set({ activeStrategyTab: tab });
+    if (typeof document !== "undefined") {
+      requestAnimationFrame(() => {
+        document
+          .getElementById(sectionId)
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
   },
 
   // Theme State ("dark" | "light")
@@ -61,14 +60,6 @@ const useMacbookStore = create((set, get) => ({
     set({ isDiagnosisModalOpen: true, diagnosisPreset: preset }),
   closeDiagnosisModal: () =>
     set({ isDiagnosisModalOpen: false, diagnosisPreset: "" }),
-
-  reset: () =>
-    set({
-      color: "#1e1e22",
-      scale: 0.08,
-      texture: "/videos/feature-1.mp4",
-      activeModule: "humano",
-    }),
 }));
 
 export default useMacbookStore;
