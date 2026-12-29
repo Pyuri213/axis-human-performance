@@ -1,10 +1,9 @@
 import { companyInfo, footerLinks } from "../constants";
-import useMacbookStore from "../store";
-import AxisSymbol from "./AxisSymbol";
+import useAxisStore from "../store";
 import { IconArrowRight } from "./AxisIcons";
 
 const Footer = () => {
-  const { openDiagnosisModal, navigateToHub } = useMacbookStore();
+  const { openDiagnosisModal, navigateToHub } = useAxisStore();
 
   const handleLink = (link) => {
     if (link.hub) {
@@ -22,8 +21,12 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 axis-hairline-b">
           {/* Col 1: Brand & Legal */}
           <div className="lg:col-span-5">
-            <div className="flex items-center gap-2.5 mb-3">
-              <AxisSymbol className="w-8 h-8" />
+            <div className="flex items-center gap-3 mb-3">
+              <img
+                src="/brand/axis-seal.png"
+                alt="Selo AXIS Human Performance"
+                className="w-11 h-11 rounded-full object-contain shrink-0"
+              />
               <div>
                 <span className="block text-base font-semibold tracking-[0.26em] axis-text-main leading-none">
                   ΛXIS
@@ -34,11 +37,38 @@ const Footer = () => {
               </div>
             </div>
 
-            <div className="text-xs axis-text-muted space-y-1 tabular-nums mt-4">
+            <div className="text-xs axis-text-muted space-y-1.5 tabular-nums mt-4">
               <p className="axis-text-main font-medium">
                 {companyInfo.razaoSocial}
               </p>
-              <p>CNPJ {companyInfo.cnpj} · {companyInfo.sede}</p>
+              <p>
+                CNPJ {companyInfo.cnpj} · {companyInfo.sede}
+              </p>
+              <p>{companyInfo.horarioAtendimento}</p>
+              <div className="pt-2 flex flex-col gap-1">
+                <a
+                  href={`https://wa.me/${companyInfo.whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-fit hover:text-[var(--gold-primary)] transition-colors"
+                >
+                  WhatsApp: {companyInfo.whatsappDisplay}
+                </a>
+                <a
+                  href={`mailto:${companyInfo.email}`}
+                  className="w-fit hover:text-[var(--gold-primary)] transition-colors"
+                >
+                  E-mail: {companyInfo.email}
+                </a>
+                <a
+                  href={companyInfo.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-fit hover:text-[var(--gold-primary)] transition-colors"
+                >
+                  Instagram: {companyInfo.instagramHandle}
+                </a>
+              </div>
             </div>
           </div>
 

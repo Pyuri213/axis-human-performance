@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from "react";
-import useMacbookStore from "../store";
+import useAxisStore from "../store";
 import { IconClose, IconArrowRight } from "./AxisIcons";
 
 const CommandPalette = ({ isOpen, onClose }) => {
@@ -11,7 +11,7 @@ const CommandPalette = ({ isOpen, onClose }) => {
     setActiveModule,
     navigateToHub,
     openDiagnosisModal,
-  } = useMacbookStore();
+  } = useAxisStore();
 
   useEffect(() => {
     if (isOpen) {

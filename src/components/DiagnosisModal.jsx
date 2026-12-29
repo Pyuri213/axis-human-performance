@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import useAxisStore from "../store";
+import { companyInfo } from "../constants";
 import ShinyText from "./ui/ShinyText";
 import MagneticButton from "./ui/MagneticButton";
 
@@ -255,12 +256,14 @@ const DiagnosisModal = () => {
       .filter(Boolean)
       .join("\n");
 
-    return `https://wa.me/554491578904?text=${encodeURIComponent(text)}`;
+    return `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(text)}`;
   };
 
   const getFieldClass = (fieldName) =>
-    `w-full px-4 py-3 rounded-xl axis-surface axis-text-main text-base sm:text-sm outline-none transition-[border-color,box-shadow] duration-200 focus:border-[#cfaf82] focus:ring-2 focus:ring-[#cfaf82]/20 ${
-      fieldErrors[fieldName] ? "border-amber-400/80 ring-2 ring-amber-400/20" : ""
+    `w-full px-4 py-3 rounded-xl axis-elevated axis-text-main placeholder:text-[var(--text-muted)] text-base sm:text-sm outline-none transition-[border-color,box-shadow] duration-200 focus:border-[var(--gold-primary)] focus:ring-2 focus:ring-[var(--border-gold)] ${
+      fieldErrors[fieldName]
+        ? "!border-[var(--negative-accent)] ring-2 ring-[var(--negative-accent)]/25"
+        : ""
     }`;
 
   const isNameValid = formData.name.trim().length >= 2;
@@ -272,7 +275,7 @@ const DiagnosisModal = () => {
       onClick={(e) => {
         if (e.target === e.currentTarget) closeDiagnosisModal();
       }}
-      className="t-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center p-2.5 sm:p-6 bg-black/75 backdrop-blur-md"
+      className="t-modal-backdrop fixed inset-0 z-[100] flex items-center justify-center p-2.5 sm:p-6 axis-overlay backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
@@ -280,10 +283,10 @@ const DiagnosisModal = () => {
       {/* 3-Zone Flex Modal: Fixed Header + Scrollable Body + Fixed Footer */}
       <div
         ref={modalPanelRef}
-        className="t-modal-panel axis-surface w-full max-w-2xl rounded-3xl border border-[#cfaf82]/40 flex flex-col max-h-[90dvh] overflow-hidden"
+        className="t-modal-panel axis-surface w-full max-w-2xl rounded-3xl border border-[var(--border-gold)] flex flex-col max-h-[90dvh] overflow-hidden"
       >
         {/* ZONE 1: Fixed Header */}
-        <div className="shrink-0 px-5 sm:px-8 pt-5 sm:pt-7 pb-4 border-b border-white/10">
+        <div className="shrink-0 px-5 sm:px-8 pt-5 sm:pt-7 pb-4 axis-hairline-b">
           <div className="flex items-start justify-between gap-3 mb-3">
             <div className="flex items-center gap-2.5 min-w-0">
               <img
@@ -300,7 +303,7 @@ const DiagnosisModal = () => {
               type="button"
               onClick={closeDiagnosisModal}
               aria-label="Fechar modal"
-              className="w-10 h-10 shrink-0 rounded-full axis-surface flex items-center justify-center axis-text-main hover:border-[#cfaf82] active:scale-90 transition-[transform,border-color] duration-200 cursor-pointer"
+              className="w-10 h-10 shrink-0 rounded-full axis-elevated flex items-center justify-center axis-text-main hover:border-[var(--gold-primary)] active:scale-90 transition-[transform,border-color] duration-200 cursor-pointer"
             >
               ✕
             </button>
@@ -323,7 +326,7 @@ const DiagnosisModal = () => {
               {/* Step Progress Bar */}
               <div className="mt-4">
                 <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider mb-1.5">
-                  <span className="text-[#cfaf82] tabular-nums">
+                  <span className="axis-accent tabular-nums">
                     Etapa {step} de 2
                   </span>
                   <span className="axis-text-muted">
@@ -332,7 +335,7 @@ const DiagnosisModal = () => {
                       : "O que você busca na AXIS"}
                   </span>
                 </div>
-                <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                <div className="w-full h-1.5 rounded-full bg-[var(--bg-elevated)] overflow-hidden">
                   <div
                     className="h-full bg-gold-gradient rounded-full transition-[width] duration-300 ease-out"
                     style={{ width: step === 1 ? "50%" : "100%" }}
@@ -359,7 +362,7 @@ const DiagnosisModal = () => {
                           Seu Nome *
                         </label>
                         {isNameValid && (
-                          <span className="text-[11px] font-bold text-[#cfaf82]">
+                          <span className="text-[11px] font-bold axis-accent">
                             ✓
                           </span>
                         )}
@@ -377,7 +380,7 @@ const DiagnosisModal = () => {
                       {fieldErrors.name && (
                         <p
                           key={`err-name-${shakeKey}`}
-                          className="t-shake mt-1 text-xs text-amber-400"
+                          className="t-shake mt-1 text-xs text-[var(--negative-accent)]"
                         >
                           {fieldErrors.name}
                         </p>
@@ -390,7 +393,7 @@ const DiagnosisModal = () => {
                           Empresa *
                         </label>
                         {isCompanyValid && (
-                          <span className="text-[11px] font-bold text-[#cfaf82]">
+                          <span className="text-[11px] font-bold axis-accent">
                             ✓
                           </span>
                         )}
@@ -408,7 +411,7 @@ const DiagnosisModal = () => {
                       {fieldErrors.company && (
                         <p
                           key={`err-company-${shakeKey}`}
-                          className="t-shake mt-1 text-xs text-amber-400"
+                          className="t-shake mt-1 text-xs text-[var(--negative-accent)]"
                         >
                           {fieldErrors.company}
                         </p>
@@ -422,7 +425,7 @@ const DiagnosisModal = () => {
                         WhatsApp Corporativo *
                       </label>
                       {isWhatsAppValid && (
-                        <span className="text-[11px] font-bold text-[#cfaf82]">
+                        <span className="text-[11px] font-bold axis-accent">
                           ✓
                         </span>
                       )}
@@ -444,7 +447,7 @@ const DiagnosisModal = () => {
                     {fieldErrors.whatsapp && (
                       <p
                         key={`err-wa-${shakeKey}`}
-                        className="t-shake mt-1 text-xs text-amber-400"
+                        className="t-shake mt-1 text-xs text-[var(--negative-accent)]"
                       >
                         {fieldErrors.whatsapp}
                       </p>
@@ -549,8 +552,8 @@ const DiagnosisModal = () => {
                             aria-pressed={active}
                             className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97] cursor-pointer ${
                               active
-                                ? "bg-[#cfaf82]/20 border-[#cfaf82] text-[#cfaf82]"
-                                : "axis-surface border-white/10 axis-text-sub hover:border-[#cfaf82]/50"
+                                ? "bg-[var(--gold-primary)]/15 border-[var(--gold-primary)] axis-accent"
+                                : "axis-elevated axis-text-sub hover:border-[var(--border-gold)]"
                             }`}
                           >
                             {active ? "✓ " : "+ "}
@@ -562,7 +565,7 @@ const DiagnosisModal = () => {
                     {fieldErrors.fronts && (
                       <p
                         key={`err-fronts-${shakeKey}`}
-                        className="t-shake mt-2 text-xs text-amber-400"
+                        className="t-shake mt-2 text-xs text-[var(--negative-accent)]"
                       >
                         {fieldErrors.fronts}
                       </p>
@@ -585,15 +588,15 @@ const DiagnosisModal = () => {
                             aria-pressed={active}
                             className={`text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium border transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.98] cursor-pointer flex items-center gap-2 ${
                               active
-                                ? "bg-[#cfaf82]/15 border-[#cfaf82] axis-text-main"
-                                : "axis-surface border-white/10 axis-text-sub hover:border-[#cfaf82]/45"
+                                ? "bg-[var(--gold-primary)]/15 border-[var(--gold-primary)] axis-text-main"
+                                : "axis-elevated axis-text-sub hover:border-[var(--border-gold)]"
                             }`}
                           >
                             <span
                               className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] shrink-0 ${
                                 active
-                                  ? "bg-[#cfaf82] text-black font-bold"
-                                  : "border border-white/25"
+                                  ? "bg-[var(--cta-bg)] text-[var(--cta-text)] font-bold"
+                                  : "border border-[var(--border-hairline)]"
                               }`}
                             >
                               {active ? "✓" : ""}
@@ -623,8 +626,8 @@ const DiagnosisModal = () => {
                             aria-pressed={active}
                             className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97] cursor-pointer ${
                               active
-                                ? "bg-gold-gradient border-transparent text-black font-semibold"
-                                : "axis-surface border-white/10 axis-text-sub hover:border-[#cfaf82]/50"
+                                ? "bg-[var(--cta-bg)] border-transparent text-[var(--cta-text)] font-semibold"
+                                : "axis-elevated axis-text-sub hover:border-[var(--border-gold)]"
                             }`}
                           >
                             {urg}
@@ -654,7 +657,7 @@ const DiagnosisModal = () => {
             </form>
           ) : (
             <div className="text-center py-4 t-step-enter">
-              <div className="t-success-circle w-16 h-16 rounded-full bg-[#cfaf82]/20 text-[#cfaf82] flex items-center justify-center mx-auto mb-5">
+              <div className="t-success-circle w-16 h-16 rounded-full bg-[var(--gold-primary)]/20 axis-accent flex items-center justify-center mx-auto mb-5">
                 <svg
                   className="w-8 h-8"
                   viewBox="0 0 24 24"
@@ -678,7 +681,7 @@ const DiagnosisModal = () => {
                 (Andriely — COO).
               </p>
 
-              <div className="p-4 rounded-2xl bg-black/20 border border-white/10 text-left text-xs space-y-1.5 max-w-lg mx-auto axis-text-sub break-words">
+              <div className="p-4 rounded-2xl axis-elevated text-left text-xs space-y-1.5 max-w-lg mx-auto axis-text-sub break-words">
                 <p>
                   <strong className="axis-text-main">Responsável:</strong>{" "}
                   {formData.name} ({formData.role})
@@ -707,7 +710,10 @@ const DiagnosisModal = () => {
         </div>
 
         {/* ZONE 3: Fixed Footer (Always visible on Smartphone, Tablet & Desktop) */}
-        <div className="shrink-0 px-5 sm:px-8 py-4 border-t border-white/10 bg-black/20 backdrop-blur-md">
+        <div
+          className="shrink-0 px-5 sm:px-8 pt-4 axis-hairline-t bg-[var(--bg-subtle)] backdrop-blur-md"
+          style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}
+        >
           {!submitted ? (
             <div className="flex flex-col gap-2.5">
               <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-2.5">
@@ -716,14 +722,14 @@ const DiagnosisModal = () => {
                     <button
                       type="button"
                       onClick={closeDiagnosisModal}
-                      className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold axis-surface axis-text-sub active:scale-[0.97] transition-transform cursor-pointer"
+                      className="w-full sm:w-auto min-h-[42px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold axis-btn-secondary active:scale-[0.97] transition-transform cursor-pointer"
                     >
                       Cancelar
                     </button>
                     <MagneticButton
                       type="button"
                       onClick={handleNextStep}
-                      className="w-full sm:w-auto px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold text-black bg-gold-gradient hover:brightness-110 cursor-pointer shadow-lg"
+                      className="w-full sm:w-auto min-h-[44px] px-7 py-3 rounded-full text-xs sm:text-sm font-bold axis-btn-primary cursor-pointer shadow-lg"
                     >
                       Avançar para Etapa 2 →
                     </MagneticButton>
@@ -736,14 +742,14 @@ const DiagnosisModal = () => {
                         setFieldErrors({});
                         setStep(1);
                       }}
-                      className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold axis-surface axis-text-sub active:scale-[0.97] transition-transform cursor-pointer"
+                      className="w-full sm:w-auto min-h-[42px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold axis-btn-secondary active:scale-[0.97] transition-transform cursor-pointer"
                     >
                       ← Voltar
                     </button>
                     <MagneticButton
                       type="submit"
                       form="diagnosis-form"
-                      className="w-full sm:w-auto px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold text-black bg-gold-gradient hover:brightness-110 cursor-pointer shadow-lg"
+                      className="w-full sm:w-auto min-h-[44px] px-7 py-3 rounded-full text-xs sm:text-sm font-bold axis-btn-primary cursor-pointer shadow-lg"
                     >
                       Gerar Protocolo de Diagnóstico →
                     </MagneticButton>
@@ -760,14 +766,14 @@ const DiagnosisModal = () => {
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto text-center px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold text-black bg-gold-gradient hover:brightness-110 active:scale-[0.97] transition-[transform,filter] shadow-lg"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center text-center px-7 py-3 rounded-full text-xs sm:text-sm font-bold axis-btn-primary shadow-lg"
               >
                 Enviar Direto pelo WhatsApp Comercial →
               </a>
               <button
                 type="button"
                 onClick={closeDiagnosisModal}
-                className="w-full sm:w-auto px-6 py-3 rounded-full text-xs sm:text-sm font-semibold axis-surface axis-text-main active:scale-[0.97] transition-transform cursor-pointer"
+                className="w-full sm:w-auto min-h-[42px] px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold axis-btn-secondary active:scale-[0.97] transition-transform cursor-pointer"
               >
                 Concluir
               </button>

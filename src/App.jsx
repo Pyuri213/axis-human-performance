@@ -11,12 +11,12 @@ import DiagnosisModal from "./components/DiagnosisModal";
 import ScrollToTop from "./components/ScrollToTop";
 import SectionRail from "./components/SectionRail";
 import CommandPalette from "./components/CommandPalette";
-import useMacbookStore from "./store";
+import useAxisStore from "./store";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const App = () => {
-  const { theme } = useMacbookStore();
+  const { theme } = useAxisStore();
   const [commandOpen, setCommandOpen] = useState(false);
 
   useEffect(() => {

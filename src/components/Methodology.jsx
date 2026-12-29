@@ -1,7 +1,7 @@
 import { useState } from "react";
 import clsx from "clsx";
 import { methodologySteps } from "../constants";
-import useMacbookStore from "../store";
+import useAxisStore from "../store";
 import { IconArrowRight } from "./AxisIcons";
 
 const businessScenarios = [
@@ -31,7 +31,7 @@ const businessScenarios = [
 const Methodology = () => {
   const [activeStep, setActiveStep] = useState(0);
   const [activeScenario, setActiveScenario] = useState(null);
-  const { openDiagnosisModal } = useMacbookStore();
+  const { openDiagnosisModal } = useAxisStore();
   const current = methodologySteps[activeStep];
   const scenarioObj = businessScenarios.find((s) => s.id === activeScenario);
 

@@ -17,7 +17,7 @@ const applyThemeToDOM = (theme) => {
   }
 };
 
-const useMacbookStore = create((set, get) => ({
+const useAxisStore = create((set, get) => ({
   // Active AXIS Platform Module ("humano" | "processos" | "cockpit")
   activeModule: "humano",
   setActiveModule: (moduleId) => set({ activeModule: moduleId }),
@@ -60,6 +60,13 @@ const useMacbookStore = create((set, get) => ({
     set({ isDiagnosisModalOpen: true, diagnosisPreset: preset }),
   closeDiagnosisModal: () =>
     set({ isDiagnosisModalOpen: false, diagnosisPreset: "" }),
+
+  reset: () =>
+    set({
+      activeModule: "humano",
+      activeSystemTab: "radar",
+      activeStrategyTab: "pilares",
+    }),
 }));
 
-export default useMacbookStore;
+export default useAxisStore;

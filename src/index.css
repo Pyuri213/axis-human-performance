@@ -37,9 +37,10 @@
 }
 
 /* Unified Warm Architectural Palette — WCAG AA+ Verified
-   Single Champagne Bronze accent ramp harmonized with AXIS headquarters (axis-wall-logo.jpg) */
+   Single Champagne Bronze accent ramp harmonized with AXIS headquarters (axis-wall-logo.jpg) & axis-seal.png */
 :root,
 html.dark {
+  color-scheme: dark;
   --bg-primary: #12100d;
   --bg-secondary: #1a1612;
   --bg-elevated: #231e19;
@@ -67,9 +68,19 @@ html.dark {
   --hero-caption-text: #f5f0e8;
   --hero-caption-muted: #bfb4a6;
   --shadow-card: 0 18px 46px -22px rgba(0, 0, 0, 0.58);
+
+  /* Semantic Motion Tokens */
+  --duration-instant: 120ms;
+  --duration-quick: 180ms;
+  --duration-normal: 280ms;
+  --duration-slow: 420ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 html.light {
+  color-scheme: light;
   --bg-primary: #f6f2eb;
   --bg-secondary: #ffffff;
   --bg-elevated: #ede7dd;
@@ -114,13 +125,23 @@ html.light {
   scrollbar-color: var(--gold-primary) var(--bg-primary);
 }
 
+/* Mobile-Native: remove tap highlight flash on interactive controls */
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
 html {
   width: 100%;
   overflow-x: clip;
   scroll-behavior: smooth;
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color var(--duration-normal) var(--ease-out-quart),
+    color var(--duration-normal) var(--ease-out-quart);
 }
 
 body {
@@ -131,7 +152,8 @@ body {
   font-family: var(--font-regular);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color var(--duration-normal) var(--ease-out-quart),
+    color var(--duration-normal) var(--ease-out-quart);
 }
 
 /* Hide scrollbars on horizontal mobile tab strips */
@@ -163,6 +185,10 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 55%, var(--gold-dark) 100%);
 }
 
 .axis-btn-primary {
@@ -254,17 +280,7 @@ body {
   outline-offset: 2px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
+/* Motion Utilities (Modal, 2-step flow, validation shake & success checkmark) */
 @keyframes softReveal {
   from {
     opacity: 0;
@@ -278,4 +294,139 @@ body {
 
 .animate-soft-reveal {
   animation: softReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.t-modal-backdrop {
+  animation: modalBackdropIn var(--duration-quick) var(--ease-out-quart) both;
+}
+
+.t-modal-panel {
+  animation: modalPanelIn var(--duration-normal) var(--ease-out-expo) both;
+}
+
+@keyframes stepEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.t-step-enter {
+  animation: stepEnter var(--duration-normal) var(--ease-out-expo) both;
+}
+
+@keyframes errorShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+.t-shake {
+  animation: errorShake 320ms var(--ease-out-quart);
+}
+
+@keyframes checkDraw {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes checkPop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.t-success-circle {
+  animation: checkPop var(--duration-normal) var(--ease-spring) both;
+}
+
+.t-success-check {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: checkDraw 380ms var(--ease-out-expo) 120ms forwards;
+}
+
+@keyframes shinySweep {
+  0% {
+    background-position: 150% 0;
+  }
+  100% {
+    background-position: -150% 0;
+  }
+}
+
+.shiny-text {
+  background-image: linear-gradient(
+    110deg,
+    var(--gold-primary) 35%,
+    var(--gold-light) 50%,
+    var(--gold-primary) 65%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shinySweep 5.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .shiny-text {
+    animation: none !important;
+  }
 }

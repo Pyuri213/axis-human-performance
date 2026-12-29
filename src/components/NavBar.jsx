@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { navLinks } from "../constants";
-import useMacbookStore from "../store";
-import AxisSymbol from "./AxisSymbol";
+import useAxisStore from "../store";
 import {
   IconSun,
   IconMoon,
@@ -12,7 +11,7 @@ import {
 
 const NavBar = ({ onOpenCommand }) => {
   const { theme, toggleTheme, openDiagnosisModal, navigateToHub } =
-    useMacbookStore();
+    useAxisStore();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -51,7 +50,11 @@ const NavBar = ({ onOpenCommand }) => {
           className="flex items-center gap-2.5 shrink-0 group"
           aria-label="AXIS Human Performance — Início"
         >
-          <AxisSymbol className="w-8 h-8 transition-transform duration-200 group-hover:scale-105" />
+          <img
+            src="/brand/axis-seal.png"
+            alt="Selo AXIS Human Performance"
+            className="w-9 h-9 rounded-full object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
+          />
           <div className="flex flex-col">
             <span className="text-base font-semibold tracking-[0.26em] axis-text-main leading-none">
               ΛXIS

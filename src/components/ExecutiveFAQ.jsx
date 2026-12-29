@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { executiveFaqs } from "../constants";
-import useMacbookStore from "../store";
+import useAxisStore from "../store";
 import { IconPlus, IconMinus, IconArrowRight } from "./AxisIcons";
 
 const ExecutiveFAQ = () => {
   const [openIndex, setOpenIndex] = useState(0);
-  const { openDiagnosisModal } = useMacbookStore();
+  const { openDiagnosisModal } = useAxisStore();
 
   const toggleFaq = (idx) => {
     setOpenIndex(openIndex === idx ? -1 : idx);

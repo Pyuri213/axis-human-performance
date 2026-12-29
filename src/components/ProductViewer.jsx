@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import clsx from "clsx";
-import useMacbookStore from "../store";
+import useAxisStore from "../store";
 import { platformModules } from "../constants";
 import AnimatedCounter from "./AnimatedCounter";
 import AxisSymbol from "./AxisSymbol";
@@ -177,7 +177,7 @@ const RadarChart = ({ axes }) => {
 
 const ProductViewer = () => {
   const { activeModule, setActiveModule, openDiagnosisModal } =
-    useMacbookStore();
+    useAxisStore();
 
   const currentModule =
     platformModules.find((m) => m.id === activeModule) || platformModules[0];

@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
-import useMacbookStore from "../store";
+import useAxisStore from "../store";
 import { IconArrowUp } from "./AxisIcons";
 
 const ScrollToTop = () => {
   const [visible, setVisible] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const { isDiagnosisModalOpen } = useMacbookStore();
+  const { isDiagnosisModalOpen } = useAxisStore();
 
   useEffect(() => {
     const handleScroll = () => {

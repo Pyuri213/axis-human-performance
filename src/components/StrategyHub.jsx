@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import useMacbookStore from "../store";
+import useAxisStore from "../store";
 import Pillars from "./Pillars";
 import Methodology from "./Methodology";
 import BeforeAfter from "./BeforeAfter";
@@ -11,7 +11,7 @@ const strategyTabs = [
 ];
 
 const StrategyHub = () => {
-  const { activeStrategyTab, setActiveStrategyTab } = useMacbookStore();
+  const { activeStrategyTab, setActiveStrategyTab } = useAxisStore();
 
   return (
     <section

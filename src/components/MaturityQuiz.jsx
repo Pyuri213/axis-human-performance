@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { maturityQuizQuestions } from "../constants";
-import useMacbookStore from "../store";
+import useAxisStore from "../store";
 import { IconArrowRight, IconArrowLeft, IconRefresh } from "./AxisIcons";
 
 const MaturityQuiz = () => {
-  const { openDiagnosisModal } = useMacbookStore();
+  const { openDiagnosisModal } = useAxisStore();
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState({});
   const [showResult, setShowResult] = useState(false);

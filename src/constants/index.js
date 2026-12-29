@@ -10,6 +10,12 @@ const companyInfo = {
   nomeFantasia: "AXIS HUMAN PERFORMANCE",
   cnpj: "67.828.408/0001-27",
   sede: "Maringá — Paraná",
+  whatsapp: "554491578904",
+  whatsappDisplay: "+55 44 9157-8904",
+  email: "Axishumanoficial@gmail.com",
+  instagram: "https://instagram.com/axishumanoficial",
+  instagramHandle: "@axishumanoficial",
+  horarioAtendimento: "Seg a Sex, 08:00 – 18:00",
   inicioAtividades: "02/07/2026",
   tagline: "AXIS — Inteligência Empresarial",
   subTagline: "HUMAN PERFORMANCE DIAGNOSTIC SYSTEM",
@@ -33,25 +39,6 @@ const companyInfo = {
     "Escalar",
   ],
 };
-
-const noChangeParts = [
-  "Object_84",
-  "Object_37",
-  "Object_34",
-  "Object_12",
-  "Object_80",
-  "Object_35",
-  "Object_36",
-  "Object_13",
-  "Object_125",
-  "Object_76",
-  "Object_33",
-  "Object_42",
-  "Object_58",
-  "Object_52",
-  "Object_21",
-  "Object_10",
-];
 
 const platformModules = [
   {
@@ -260,72 +247,6 @@ const methodologySteps = [
       "Com pessoas certas nos lugares certos, processos documentados e tecnologia ativa, a empresa multiplica resultados com segurança e previsibilidade.",
     deliverable: "Operação Escalável & Autônoma",
   },
-];
-
-const performanceImages = [
-  { id: "p1", src: "/performance1.png", label: "Mapeamento Comportamental" },
-  { id: "p2", src: "/performance2.png", label: "Dashboards Executivos" },
-  { id: "p3", src: "/performance3.png", label: "Processos AXIS OS" },
-  { id: "p4", src: "/performance4.png", label: "Indicadores de Liderança" },
-  { id: "p5", src: "/performance5.jpg", label: "Plataforma AXIS SaaS" },
-  { id: "p6", src: "/performance6.png", label: "Análise de Equipes" },
-  { id: "p7", src: "/performance7.png", label: "Planos de Ação IA" },
-];
-
-const performanceImgPositions = [
-  { id: "p1", left: 5, bottom: 65 },
-  { id: "p2", right: 10, bottom: 60 },
-  { id: "p3", right: -5, bottom: 45 },
-  { id: "p4", right: -10, bottom: 0 },
-  { id: "p5", left: 20, bottom: 50 },
-  { id: "p6", left: 2, bottom: 30 },
-  { id: "p7", left: -5, bottom: 0 },
-];
-
-const features = [
-  {
-    id: 1,
-    icon: "/feature-icon1.svg",
-    highlight: "Avaliação Comportamental 360°.",
-    text: "Mapeie o perfil corporal e comportamental de cada gestor e colaborador para eliminar incompatibilidades de função.",
-    styles: "left-5 md:left-20 top-[18%] opacity-0 translate-y-5",
-  },
-  {
-    id: 2,
-    icon: "/feature-icon2.svg",
-    highlight: "AXIS OS & Gestão de Processos.",
-    text: "Centralize checklists, scripts comerciais, contratos e fluxos operacionais para que a empresa nunca dependa apenas da memória.",
-    styles: "right-5 md:right-20 top-[30%] opacity-0 translate-y-5",
-  },
-  {
-    id: 3,
-    icon: "/feature-icon3.svg",
-    highlight: "Diagnóstico Assistido por IA.",
-    text: "Transforme dados comportamentais e operacionais em relatórios executivos automáticos e planos de ação claros em segundos.",
-    styles: "left-5 md:left-20 top-[48%] opacity-0 translate-y-5",
-  },
-  {
-    id: 4,
-    icon: "/feature-icon4.svg",
-    highlight: "Histórico & Comparação Evolutiva.",
-    text: "Acompanhe a evolução de líderes, setores e indicadores ao longo dos meses com comparativos visuais de performance.",
-    styles: "right-5 md:right-20 top-[64%] opacity-0 translate-y-5",
-  },
-  {
-    id: 5,
-    icon: "/feature-icon5.svg",
-    highlight: "Governança & Escala Corporativa.",
-    text: "Uma arquitetura SaaS desenhada para transformar inteligência consultiva em crescimento previsível e recorrente.",
-    styles: "left-5 md:left-20 top-[80%] opacity-0 translate-y-5",
-  },
-];
-
-const featureSequence = [
-  { videoPath: "/videos/feature-1.mp4", boxClass: ".box1", delay: 1 },
-  { videoPath: "/videos/feature-2.mp4", boxClass: ".box2", delay: 0 },
-  { videoPath: "/videos/feature-3.mp4", boxClass: ".box3", delay: 0 },
-  { videoPath: "/videos/feature-4.mp4", boxClass: ".box4", delay: 0 },
-  { videoPath: "/videos/feature-5.mp4", boxClass: ".box5", delay: 0 },
 ];
 
 const servicesSolutions = [
@@ -582,15 +503,10 @@ const footerLinks = [
 export {
   navLinks,
   companyInfo,
-  noChangeParts,
   platformModules,
   marketPains,
   pillarsData,
   methodologySteps,
-  performanceImages,
-  performanceImgPositions,
-  features,
-  featureSequence,
   servicesSolutions,
   maturityQuizQuestions,
   beforeAfterData,

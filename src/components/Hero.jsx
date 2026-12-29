@@ -2,12 +2,12 @@ import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { companyInfo } from "../constants";
-import useMacbookStore from "../store";
+import useAxisStore from "../store";
 import { IconArrowRight } from "./AxisIcons";
 
 const Hero = () => {
   const heroRef = useRef(null);
-  const { openDiagnosisModal, navigateToHub } = useMacbookStore();
+  const { openDiagnosisModal, navigateToHub } = useAxisStore();
 
   useGSAP(
     () => {

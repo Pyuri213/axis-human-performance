@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import useMacbookStore from "../store";
+import useAxisStore from "../store";
 import ProductViewer from "./ProductViewer";
 import ReportPreview from "./ReportPreview";
 import MaturityQuiz from "./MaturityQuiz";
@@ -11,7 +11,7 @@ const systemTabs = [
 ];
 
 const PlatformHub = () => {
-  const { activeSystemTab, setActiveSystemTab } = useMacbookStore();
+  const { activeSystemTab, setActiveSystemTab } = useAxisStore();
 
   return (
     <section

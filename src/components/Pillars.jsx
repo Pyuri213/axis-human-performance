@@ -1,9 +1,9 @@
 import { pillarsData } from "../constants";
-import useMacbookStore from "../store";
+import useAxisStore from "../store";
 import { IconArrowRight } from "./AxisIcons";
 
 const Pillars = () => {
-  const { openDiagnosisModal } = useMacbookStore();
+  const { openDiagnosisModal } = useAxisStore();
 
   return (
     <div className="axis-surface rounded-2xl overflow-hidden">

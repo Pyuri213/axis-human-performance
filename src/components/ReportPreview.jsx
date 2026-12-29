@@ -1,6 +1,6 @@
 import { useState } from "react";
 import clsx from "clsx";
-import useMacbookStore from "../store";
+import useAxisStore from "../store";
 import AxisSymbol from "./AxisSymbol";
 import { IconCheck, IconArrowRight } from "./AxisIcons";
 
@@ -90,7 +90,7 @@ const reportSamples = [
 
 const ReportPreview = () => {
   const [activeTab, setActiveTab] = useState(reportSamples[0].id);
-  const { openDiagnosisModal } = useMacbookStore();
+  const { openDiagnosisModal } = useAxisStore();
 
   const currentDoc =
     reportSamples.find((d) => d.id === activeTab) || reportSamples[0];
@@ -100,7 +100,11 @@ const ReportPreview = () => {
       {/* Document Bar */}
       <div className="px-4 sm:px-6 py-3 axis-hairline-b flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--bg-subtle)]">
         <div className="flex items-center gap-2.5">
-          <AxisSymbol className="w-5 h-5 shrink-0" />
+          <img
+            src="/brand/axis-seal.png"
+            alt="AXIS"
+            className="w-6 h-6 rounded-full object-contain shrink-0"
+          />
           <span className="text-xs font-semibold axis-text-main">
             Papel Timbrado Oficial AXIS
           </span>
