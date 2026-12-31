@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import useAxisStore from "../store";
 import ProductViewer from "./ProductViewer";
@@ -12,6 +13,35 @@ const systemTabs = [
 
 const PlatformHub = () => {
   const { activeSystemTab, setActiveSystemTab } = useAxisStore();
+  const tabListRef = useRef(null);
+  const tabRefs = useRef({});
+  const [pillStyle, setPillStyle] = useState({ left: 0, width: 0, ready: false });
+
+  const updatePill = useCallback(() => {
+    const activeEl = tabRefs.current[activeSystemTab];
+    if (!activeEl) return;
+    setPillStyle({
+      left: activeEl.offsetLeft,
+      width: activeEl.offsetWidth,
+      ready: true,
+    });
+  }, [activeSystemTab]);
+
+  useLayoutEffect(() => {
+    updatePill();
+  }, [updatePill]);
+
+  useEffect(() => {
+    const container = tabListRef.current;
+    if (!container) return;
+    const ro = new ResizeObserver(updatePill);
+    ro.observe(container);
+    window.addEventListener("resize", updatePill);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", updatePill);
+    };
+  }, [updatePill]);
 
   return (
     <section
@@ -32,23 +62,37 @@ const PlatformHub = () => {
           </div>
 
           <div
-            className="flex items-center gap-1 p-1 rounded-full axis-elevated overflow-x-auto no-scrollbar self-start lg:self-auto max-w-full"
+            ref={tabListRef}
+            className="relative flex items-center gap-1 p-1 rounded-full axis-elevated overflow-x-auto no-scrollbar self-start lg:self-auto max-w-full"
             role="tablist"
             aria-label="Recursos da Plataforma AXIS"
           >
+            {/* Sliding pill indicator */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-[var(--cta-bg)] transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              style={{
+                width: `${pillStyle.width}px`,
+                transform: `translate3d(${pillStyle.left}px, 0, 0)`,
+                opacity: pillStyle.ready ? 1 : 0,
+              }}
+            />
             {systemTabs.map((tab) => {
               const isActive = activeSystemTab === tab.id;
               return (
                 <button
                   key={tab.id}
+                  ref={(el) => {
+                    tabRefs.current[tab.id] = el;
+                  }}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveSystemTab(tab.id)}
                   className={clsx(
-                    "min-h-[40px] px-4 sm:px-5 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0",
+                    "relative z-10 min-h-[40px] px-4 sm:px-5 rounded-full text-xs font-semibold transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0",
                     isActive
-                      ? "bg-[var(--cta-bg)] text-[var(--cta-text)]"
+                      ? "text-[var(--cta-text)]"
                       : "axis-text-sub hover:text-[var(--text-primary)]"
                   )}
                 >

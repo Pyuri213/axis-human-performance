@@ -1,8 +1,14 @@
-import { useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/all";
 import clsx from "clsx";
 import { methodologySteps } from "../constants";
 import useAxisStore from "../store";
 import { IconArrowRight } from "./AxisIcons";
+import MagneticButton from "./ui/MagneticButton";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const businessScenarios = [
   {
@@ -35,31 +41,110 @@ const Methodology = () => {
   const current = methodologySteps[activeStep];
   const scenarioObj = businessScenarios.find((s) => s.id === activeScenario);
 
+  const containerRef = useRef(null);
+  const scenarioListRef = useRef(null);
+  const scenarioRefs = useRef({});
+  const [pillStyle, setPillStyle] = useState({ left: 0, width: 0, ready: false });
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          ".method-step-item",
+          { opacity: 0, x: -10 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.45,
+            stagger: 0.05,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: containerRef.current,
+              start: "top 85%",
+              once: true,
+            },
+          }
+        );
+      });
+
+      return () => mm.revert();
+    },
+    { scope: containerRef }
+  );
+
+  const updatePill = useCallback(() => {
+    if (!activeScenario) {
+      setPillStyle((prev) => ({ ...prev, ready: false }));
+      return;
+    }
+    const el = scenarioRefs.current[activeScenario];
+    if (!el) return;
+    setPillStyle({
+      left: el.offsetLeft,
+      width: el.offsetWidth,
+      ready: true,
+    });
+  }, [activeScenario]);
+
+  useLayoutEffect(() => {
+    updatePill();
+  }, [updatePill]);
+
+  useEffect(() => {
+    const container = scenarioListRef.current;
+    if (!container) return;
+    const ro = new ResizeObserver(updatePill);
+    ro.observe(container);
+    window.addEventListener("resize", updatePill);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", updatePill);
+    };
+  }, [updatePill]);
+
   const handleSelectScenario = (scenario) => {
     setActiveScenario(scenario.id);
     setActiveStep(scenario.recommendedStep);
   };
 
   return (
-    <div className="axis-surface rounded-2xl overflow-hidden">
-      {/* Compact Scenario Selector */}
+    <div ref={containerRef} className="axis-surface rounded-2xl overflow-hidden">
+      {/* Compact Scenario Selector with Sliding Pill Indicator */}
       <div className="p-5 sm:px-8 sm:py-5 axis-hairline-b bg-[var(--bg-subtle)]">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <span className="text-[10px] uppercase tracking-[0.18em] axis-text-muted font-semibold shrink-0">
             Seu cenário hoje:
           </span>
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <div
+            ref={scenarioListRef}
+            className="relative flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"
+          >
+            {/* Sliding pill indicator */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0.5 bottom-0.5 left-0 rounded-full bg-[var(--cta-bg)] transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              style={{
+                width: `${pillStyle.width}px`,
+                transform: `translate3d(${pillStyle.left}px, 0, 0)`,
+                opacity: pillStyle.ready ? 1 : 0,
+              }}
+            />
             {businessScenarios.map((scenario) => {
               const isSelected = activeScenario === scenario.id;
               return (
                 <button
                   key={scenario.id}
+                  ref={(el) => {
+                    scenarioRefs.current[scenario.id] = el;
+                  }}
                   type="button"
                   onClick={() => handleSelectScenario(scenario)}
                   className={clsx(
-                    "min-h-[40px] sm:min-h-[34px] px-4 py-2 sm:py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer whitespace-nowrap shrink-0 border",
+                    "relative z-10 min-h-[40px] sm:min-h-[34px] px-4 py-2 sm:py-1.5 rounded-full text-xs font-medium transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 border",
                     isSelected
-                      ? "bg-[var(--cta-bg)] text-[var(--cta-text)] border-transparent"
+                      ? "text-[var(--cta-text)] border-transparent"
                       : "axis-btn-secondary"
                   )}
                 >
@@ -96,7 +181,7 @@ const Methodology = () => {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveStep(idx)}
-                className={`w-full min-h-[52px] px-5 sm:px-7 py-3.5 flex items-center justify-between gap-4 text-left transition-colors cursor-pointer ${
+                className={`method-step-item w-full min-h-[52px] px-5 sm:px-7 py-3.5 flex items-center justify-between gap-4 text-left transition-colors cursor-pointer ${
                   isSelected
                     ? "bg-[var(--bg-subtle)]"
                     : "hover:bg-[var(--bg-subtle)]"
@@ -156,8 +241,8 @@ const Methodology = () => {
                 {current.deliverable}
               </p>
             </div>
-            <button
-              type="button"
+            <MagneticButton
+              strength={0.18}
               onClick={() =>
                 openDiagnosisModal(`Etapa ${current.verb} — Metodologia AXIS`)
               }
@@ -165,7 +250,7 @@ const Methodology = () => {
             >
               <span>Iniciar nesta etapa</span>
               <IconArrowRight className="w-4 h-4" />
-            </button>
+            </MagneticButton>
           </div>
         </div>
       </div>

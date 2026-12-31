@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import useAxisStore from "../store";
 import { companyInfo } from "../constants";
+import { track } from "../lib/analytics";
 import ShinyText from "./ui/ShinyText";
 import MagneticButton from "./ui/MagneticButton";
 
@@ -8,13 +9,10 @@ const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const SEGMENTS = [
-  "Serviços",
-  "Indústria",
-  "Comércio / Varejo",
-  "Saúde / Clínicas",
-  "Agronegócio",
-  "Tecnologia / SaaS",
-  "Construção / Imobiliário",
+  "Clínicas / Saúde",
+  "Construtoras / Imobiliárias",
+  "Indústrias / Agro",
+  "Serviços B2B (Engenharia, Solar, Contábil, Jurídico)",
   "Outro",
 ];
 
@@ -26,8 +24,8 @@ const ROLES = [
 ];
 
 const TEAM_SIZES = [
-  "Até 10 colaboradores",
-  "11 a 50 colaboradores",
+  "Até 14 colaboradores",
+  "15 a 50 colaboradores (Foco AXIS)",
   "51 a 200 colaboradores",
   "Acima de 200 colaboradores",
 ];
@@ -72,9 +70,9 @@ const formatWhatsApp = (value) => {
 const initialFormState = {
   name: "",
   company: "",
-  segment: "Serviços",
+  segment: "Clínicas / Saúde",
   role: "Sócio / Proprietário",
-  teamSize: "11 a 50 colaboradores",
+  teamSize: "15 a 50 colaboradores (Foco AXIS)",
   revenue: "Prefiro informar na reunião",
   whatsapp: "",
   fronts: ["Diagnóstico Completo 360°"],
@@ -84,8 +82,14 @@ const initialFormState = {
 };
 
 const DiagnosisModal = () => {
-  const { isDiagnosisModalOpen, closeDiagnosisModal, diagnosisPreset } =
-    useAxisStore();
+  const {
+    isDiagnosisModalOpen,
+    closeDiagnosisModal,
+    diagnosisPreset,
+    initialPreset,
+    attribution,
+    quizBreakdown,
+  } = useAxisStore();
 
   const modalPanelRef = useRef(null);
   const previouslyFocusedRef = useRef(null);
@@ -101,8 +105,11 @@ const DiagnosisModal = () => {
       setStep(1);
       setFieldErrors({});
       setSubmitted(false);
+      track("diagnosis_open", {
+        preset: diagnosisPreset || initialPreset || "default",
+      });
     }
-  }, [isDiagnosisModalOpen]);
+  }, [isDiagnosisModalOpen, diagnosisPreset, initialPreset]);
 
   useEffect(() => {
     if (bodyRef.current) {
@@ -212,6 +219,12 @@ const DiagnosisModal = () => {
 
     setFieldErrors({});
     setStep(2);
+    track("diagnosis_step_2", {
+      segment: formData.segment,
+      role: formData.role,
+      teamSize: formData.teamSize,
+      revenue: formData.revenue,
+    });
   };
 
   const handleSubmit = (e) => {
@@ -227,11 +240,66 @@ const DiagnosisModal = () => {
     }
     setFieldErrors({});
     setSubmitted(true);
+
+    const activePreset = diagnosisPreset || initialPreset || "";
+    track("lead_generated", {
+      segment: formData.segment,
+      role: formData.role,
+      teamSize: formData.teamSize,
+      revenue: formData.revenue,
+      fronts: formData.fronts,
+      urgency: formData.urgency,
+      preset: activePreset,
+      has_quiz: Boolean(quizBreakdown && quizBreakdown.length > 0),
+    });
+
+    const webhookUrl = import.meta.env.VITE_LEAD_WEBHOOK_URL;
+    if (webhookUrl) {
+      try {
+        fetch(webhookUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          keepalive: true,
+          body: JSON.stringify({
+            ...formData,
+            preset: activePreset,
+            attribution,
+            quizBreakdown,
+            timestamp: new Date().toISOString(),
+          }),
+        }).catch(() => {});
+      } catch {
+        // Non-blocking webhook error ignored
+      }
+    }
+  };
+
+  const buildRefTag = () => {
+    if (!attribution) return "";
+    const parts = [
+      attribution.utm_source || attribution.utm_medium || attribution.utm_campaign
+        ? `${attribution.utm_source || "direto"}/${attribution.utm_medium || "-"}/${attribution.utm_campaign || "-"}`
+        : "",
+      attribution.utm_content ? `c:${attribution.utm_content}` : "",
+      attribution.utm_term ? `t:${attribution.utm_term}` : "",
+      attribution.gclid ? "gclid" : "",
+      attribution.fbclid ? "fbclid" : "",
+    ].filter(Boolean);
+    return parts.length > 0 ? `[REF: ${parts.join(" | ")}]` : "";
   };
 
   const buildWhatsAppUrl = () => {
+    const activePreset = diagnosisPreset || initialPreset;
+    const quizSummary =
+      quizBreakdown && quizBreakdown.length > 0
+        ? `• *Pilares do Quiz:* ${quizBreakdown
+            .map((p) => `${p.pillar}: ${p.score}%`)
+            .join(" | ")}`
+        : "";
+    const refTag = buildRefTag();
+
     const text = [
-      `*SOLICITAÇÃO DE DIAGNÓSTICO EMPRESARIAL — AXIS*`,
+      `*APLICAÇÃO PARA DIAGNÓSTICO EXECUTIVO — AXIS*`,
       ``,
       `*PERFIL DA EMPRESA*`,
       `• *Nome:* ${formData.name || "Não informado"}`,
@@ -251,7 +319,9 @@ const DiagnosisModal = () => {
         : "",
       `• *Urgência:* ${formData.urgency}`,
       formData.notes.trim() ? `• *Contexto:* ${formData.notes.trim()}` : "",
-      diagnosisPreset ? `\n_Origem no site: ${diagnosisPreset}_` : "",
+      quizSummary,
+      activePreset ? `\n_Origem no site: ${activePreset}_` : "",
+      refTag ? `_${refTag}_` : "",
     ]
       .filter(Boolean)
       .join("\n");
@@ -315,11 +385,11 @@ const DiagnosisModal = () => {
                 id="modal-title"
                 className="text-lg sm:text-2xl font-bold axis-text-main leading-tight"
               >
-                Diagnóstico de Maturidade Empresarial AXIS
+                Aplicação para Diagnóstico Executivo
               </h3>
               <p className="text-xs sm:text-sm axis-text-sub mt-1">
                 {step === 1
-                  ? "Informe os dados da sua organização para iniciarmos o mapeamento."
+                  ? "Informe o perfil da sua empresa (foco em operações de 15 a 50 colaboradores)."
                   : "Selecione os pilares e gargalos prioritários para sua análise."}
               </p>
 
@@ -751,7 +821,7 @@ const DiagnosisModal = () => {
                       form="diagnosis-form"
                       className="w-full sm:w-auto min-h-[44px] px-7 py-3 rounded-full text-xs sm:text-sm font-bold axis-btn-primary cursor-pointer shadow-lg"
                     >
-                      Gerar Protocolo de Diagnóstico →
+                      Enviar Aplicação para Diagnóstico →
                     </MagneticButton>
                   </>
                 )}
@@ -766,6 +836,14 @@ const DiagnosisModal = () => {
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  track("whatsapp_handoff", {
+                    segment: formData.segment,
+                    teamSize: formData.teamSize,
+                    urgency: formData.urgency,
+                    preset: diagnosisPreset || initialPreset || "default",
+                  })
+                }
                 className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center text-center px-7 py-3 rounded-full text-xs sm:text-sm font-bold axis-btn-primary shadow-lg"
               >
                 Enviar Direto pelo WhatsApp Comercial →

@@ -5,6 +5,7 @@ import { companyInfo } from "../constants";
 import useAxisStore from "../store";
 import { IconArrowRight } from "./AxisIcons";
 import HeroEmblem from "./HeroEmblem";
+import MagneticButton from "./ui/MagneticButton";
 
 const Hero = () => {
   const heroRef = useRef(null);
@@ -12,17 +13,23 @@ const Hero = () => {
 
   useGSAP(
     () => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.fromTo(
-        ".hero-reveal",
-        { opacity: 0, y: 14 },
-        { opacity: 1, y: 0, duration: 0.65, stagger: 0.07 }
-      ).fromTo(
-        ".hero-media",
-        { opacity: 0, scale: 0.985 },
-        { opacity: 1, scale: 1, duration: 0.75 },
-        "-=0.4"
-      );
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+        tl.fromTo(
+          ".hero-reveal",
+          { opacity: 0, y: 14 },
+          { opacity: 1, y: 0, duration: 0.65, stagger: 0.07 }
+        ).fromTo(
+          ".hero-media",
+          { opacity: 0, scale: 0.985 },
+          { opacity: 1, scale: 1, duration: 0.75 },
+          "-=0.4"
+        );
+      });
+
+      return () => mm.revert();
     },
     { scope: heroRef }
   );
@@ -38,15 +45,15 @@ const Hero = () => {
           {/* Left: Clear Editorial Copy — Visible Above the Fold on Mobile & Desktop */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
             <p className="hero-reveal axis-eyebrow mb-4">
-              Inteligência Empresarial · Maringá, PR
+              Infraestrutura AXIS 360° · Maringá, PR
             </p>
 
             <h1 className="hero-reveal text-3xl sm:text-5xl xl:text-[4rem] font-semibold tracking-[-0.025em] leading-[1.07] axis-text-main">
-              Empresas organizadas,{" "}
+              Crescer sem{" "}
               <span className="font-editorial italic font-normal text-gold-gradient pr-1">
-                eficientes
+                processo
               </span>{" "}
-              e preparadas para crescer.
+              desalinha a equipe e prende o dono no operacional.
             </h1>
 
             <p className="hero-reveal max-w-xl mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg axis-text-sub leading-relaxed">
@@ -54,14 +61,14 @@ const Hero = () => {
             </p>
 
             <div className="hero-reveal flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto mt-7 sm:mt-8">
-              <button
-                type="button"
+              <MagneticButton
+                strength={0.18}
                 onClick={() => openDiagnosisModal("Diagnóstico Executivo")}
                 className="min-h-[46px] px-7 py-3 rounded-full text-sm font-semibold axis-btn-primary inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Solicitar Diagnóstico</span>
+                <span>Aplicar para Diagnóstico</span>
                 <IconArrowRight className="w-4 h-4" />
-              </button>
+              </MagneticButton>
 
               <button
                 type="button"

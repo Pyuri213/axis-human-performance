@@ -17,12 +17,12 @@ const companyInfo = {
   instagramHandle: "@axishumanoficial",
   horarioAtendimento: "Seg a Sex, 08:00 – 18:00",
   inicioAtividades: "02/07/2026",
-  tagline: "AXIS — Inteligência Empresarial",
-  subTagline: "HUMAN PERFORMANCE DIAGNOSTIC SYSTEM",
+  tagline: "AXIS 360° — Infraestrutura Empresarial",
+  subTagline: "PESSOAS · PROCESSOS · TECNOLOGIA",
   heroHeadline:
-    "Transformamos empresas em negócios organizados, eficientes e preparados para crescer.",
+    "Sua empresa cresce, mas o caos cresce junto?",
   heroSubheadline:
-    "Integramos diagnóstico comportamental de alta precisão, arquitetura de processos e tecnologia própria para eliminar gargalos invisíveis e construir operações escaláveis.",
+    "Eliminamos o operacional preso no dono, o desalinhamento da equipe e a falta de processos com a Infraestrutura AXIS 360°: Pessoas + Processos + Tecnologia em um único sistema de gestão.",
   formula: [
     "Pessoas",
     "Estratégia",
@@ -44,11 +44,11 @@ const platformModules = [
   {
     id: "humano",
     badge: "MÓDULO 01 • COMPORTAMENTO & DIAGNÓSTICO",
-    shortName: "Diagnóstico Humano",
-    title: "Análise Corporal e Comportamental Empresarial",
+    shortName: "Pessoas & Liderança",
+    title: "Diagnóstico Comportamental e Alinhamento de Liderança",
     leader: "Michele Mattos — CEO",
     description:
-      "Leitura técnica de gestores, líderes e equipes para identificar padrões comportamentais, conflitos silenciosos, incompatibilidades de função e potencial real de liderança.",
+      "Leitura executiva de gestores, líderes e equipes (apoiada internamente por análise corporal e comportamental) para eliminar conflitos silenciosos, incompatibilidades de função e travas de liderança.",
     colorHex: "#c5a880",
     metrics: [
       { label: "Mapeamento de Perfil", value: "360°" },
@@ -56,7 +56,7 @@ const platformModules = [
       { label: "Retenção & Alinhamento", value: "3.2x" },
     ],
     bullets: [
-      "Perfil comportamental de sócios e gestores",
+      "Perfil comportamental e análise corporal aplicada a sócios e gestores",
       "Análise de compatibilidade entre colaborador e cargo",
       "Diagnóstico de conflitos e travas de liderança",
     ],
@@ -126,7 +126,7 @@ const marketPains = [
     reality:
       "Talentos alocados nas funções erradas, falhas crônicas de comunicação e gestores que não sabem conduzir pessoas.",
     solution:
-      "Análise Corporal e Comportamental Empresarial para realocar perfis, destravar lideranças e eliminar atritos.",
+      "Mapeamento comportamental e de liderança para realocar perfis, destravar gestores e eliminar atritos.",
   },
   {
     id: "pain-4",
@@ -149,7 +149,7 @@ const pillarsData = [
     summary:
       "Compreendemos profundamente a mente e o comportamento das pessoas que movem a empresa para eliminar gargalos humanos invisíveis.",
     capabilities: [
-      "Análise Corporal Empresarial de sócios, líderes e equipes",
+      "Diagnóstico comportamental de sócios, líderes e equipes (com metodologia de análise corporal)",
       "Mapeamento de perfil comportamental e tomada de decisão",
       "Identificação de padrões, conflitos internos e travas de liderança",
       "Alinhamento de compatibilidade entre perfil profissional e função",
@@ -262,12 +262,12 @@ const servicesSolutions = [
     ],
   },
   {
-    title: "Análise Corporal & Comportamental Corporativa",
+    title: "Diagnóstico Comportamental & Liderança",
     category: "Fator Humano",
     description:
-      "Avaliação executiva conduzida por Michele Mattos para decodificar perfis de sócios, líderes e equipes estratégicas.",
+      "Avaliação executiva conduzida por Michele Mattos (com metodologia interna de análise corporal e comportamental) para alinhar sócios, líderes e equipes.",
     items: [
-      "Leitura comportamental e corporal de líderes",
+      "Leitura comportamental e de liderança",
       "Resolução de conflitos e alinhamento de sócios",
       "Readequação de talentos às funções ideais",
     ],
@@ -402,7 +402,7 @@ const beforeAfterData = {
   ],
   withAxis: [
     "AXIS OS implantado: processos documentados, checklists, contratos e rotinas claras.",
-    "Análise Corporal e Comportamental Empresarial: a pessoa certa na função certa.",
+    "Pessoas alinhadas ao cargo certo através de diagnóstico comportamental executivo.",
     "Lideranças destravadas, comunicação limpa e redução drástica de conflitos internos.",
     "Operação comercial estruturada com CRM, funil de vendas e acompanhamento de entregas.",
     "Plataforma AXIS com dashboards, histórico evolutivo e planos de ação objetivos.",
@@ -465,9 +465,9 @@ const executiveFaqs = [
   },
   {
     question:
-      "Como funciona a Análise Corporal e Comportamental Empresarial na prática?",
+      "Como funciona o diagnóstico comportamental dentro da empresa?",
     answer:
-      "Diferente de uma análise individual isolada, nossa abordagem corporativa mapeia o perfil dos sócios, gestores e colaboradores para identificar como cada pessoa pensa, decide, reage à pressão e lidera. Isso permite resolver conflitos internos, destravar líderes e alocar cada profissional na função onde ele entrega máxima performance.",
+      "Nosso pilar de Pessoas usa metodologia técnica própria (incluindo análise corporal e comportamental aplicada ao ambiente corporativo) para mapear como sócios, gestores e colaboradores pensam, decidem, reagem à pressão e lideram. O objetivo é estritamente empresarial: resolver conflitos internos, destravar líderes e alocar cada profissional na função onde entrega máxima performance.",
   },
   {
     question:
@@ -486,9 +486,9 @@ const executiveFaqs = [
       "Nossa sede fica em Maringá — Paraná, onde realizamos atendimentos presenciais e imersões in-company na região, e também atendemos empresas de todo o Brasil através de nossa estrutura digital e da Plataforma AXIS.",
   },
   {
-    question: "Para qual porte de empresa a AXIS é recomendada?",
+    question: "Para qual porte e segmento de empresa a AXIS é recomendada?",
     answer:
-      "Atendemos desde empresas em fase de estruturação e crescimento acelerado (que precisam organizar a base para não colapsar) até médias e grandes operações que buscam alinhar lideranças, profissionalizar processos e implementar governança orientada a dados.",
+      "Focamos em empresas com 15 a 50 colaboradores que já validaram vendas, mas sofrem com falta de processo, equipe desalinhada e operação dependente do dono. Atuamos prioritariamente em Clínicas, Construtoras/Imobiliárias, Indústrias/Agro e Serviços B2B (Engenharia, Energia Solar, Contabilidade e Jurídico).",
   },
 ];
 
@@ -498,6 +498,77 @@ const footerLinks = [
   { label: "Auto-Avaliação (60s)", sectionId: "sistema", hub: "system", tab: "avaliacao" },
   { label: "Pilares & Metodologia", sectionId: "estrategia", hub: "strategy", tab: "pilares" },
   { label: "Perguntas Frequentes", sectionId: "faq", hub: null, tab: null },
+];
+
+const icpNiches = [
+  {
+    id: "clinicas",
+    title: "Clínicas",
+    focus: "Agenda cheia, mas equipe desalinhada e gestão presa no atendimento e na recepção.",
+  },
+  {
+    id: "construtoras",
+    title: "Construtoras & Imobiliárias",
+    focus: "Obra, comercial e pós-venda sem padrão único, gerando retrabalho e perda de margem.",
+  },
+  {
+    id: "industrias",
+    title: "Indústrias & Agro",
+    focus: "Operação robusta que ainda decide no feeling, com gargalos entre liderança e produção.",
+  },
+  {
+    id: "servicos-b2b",
+    title: "Serviços B2B",
+    focus: "Engenharia, Solar, Contábil e Jurídico dependentes dos sócios para fechar e entregar.",
+  },
+];
+
+const packagesData = [
+  {
+    id: "performance",
+    badge: "IMPLANTAÇÃO 360°",
+    name: "Performance",
+    subtitle: "Organizar a operação e destravar a equipe em ciclo direto.",
+    contractLabel: "Contrato Único B2B",
+    featured: false,
+    deliverables: [
+      "Diagnóstico executivo de pessoas, processos e gargalos",
+      "Implantação da base do AXIS OS (POPs, checklists e rotinas)",
+      "Alinhamento comportamental de sócios e lideranças-chave",
+      "Estruturação comercial essencial (funil, CRM e metas)",
+    ],
+    ctaLabel: "Aplicar para Performance",
+  },
+  {
+    id: "strategic",
+    badge: "INFRAESTRUTURA COMPLETA",
+    name: "Strategic",
+    subtitle: "Reestruturação profunda com governança, tecnologia e escala.",
+    contractLabel: "Contrato Único B2B",
+    featured: true,
+    deliverables: [
+      "Tudo do formato Performance com imersão ampliada",
+      "Arquitetura completa do AXIS OS e rituais semanais de gestão",
+      "Implantação do Cockpit SaaS AXIS com dashboards e IA",
+      "Plano diretor de descentralização para libertar o dono",
+    ],
+    ctaLabel: "Aplicar para Strategic",
+  },
+  {
+    id: "recorrencia",
+    badge: "CONTINUIDADE & GOVERNANÇA",
+    name: "Recorrência Mensal",
+    subtitle: "Acompanhamento contínuo para manter o padrão e acelerar resultados.",
+    contractLabel: "Assinatura B2B Mensal",
+    featured: false,
+    deliverables: [
+      "Acesso contínuo à Plataforma AXIS e relatórios executivos",
+      "Rituais mensais de auditoria de KPIs e correção de desvios",
+      "Suporte à liderança, novas contratações e ajustes de rota",
+      "Evolução contínua de processos e automações conforme o crescimento",
+    ],
+    ctaLabel: "Aplicar para Recorrência",
+  },
 ];
 
 export {
@@ -513,4 +584,6 @@ export {
   operationPhases,
   executiveFaqs,
   footerLinks,
+  icpNiches,
+  packagesData,
 };

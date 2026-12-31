@@ -46,14 +46,13 @@ const Footer = () => {
               </p>
               <p>{companyInfo.horarioAtendimento}</p>
               <div className="pt-2 flex flex-col gap-1">
-                <a
-                  href={`https://wa.me/${companyInfo.whatsapp}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-fit hover:text-[var(--gold-primary)] transition-colors"
+                <button
+                  type="button"
+                  onClick={() => openDiagnosisModal("Contato via Rodapé")}
+                  className="w-fit text-left hover:text-[var(--gold-primary)] transition-colors cursor-pointer"
                 >
                   WhatsApp: {companyInfo.whatsappDisplay}
-                </a>
+                </button>
                 <a
                   href={`mailto:${companyInfo.email}`}
                   className="w-fit hover:text-[var(--gold-primary)] transition-colors"

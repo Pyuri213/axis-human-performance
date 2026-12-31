@@ -1,11 +1,17 @@
 import { useState } from "react";
 import { executiveFaqs } from "../constants";
 import useAxisStore from "../store";
-import { IconPlus, IconMinus, IconArrowRight } from "./AxisIcons";
+import { IconPlus, IconMinus, IconArrowRight, IconCheck } from "./AxisIcons";
+
+const qualificationChecks = [
+  "Empresas de 15 a 50 colaboradores",
+  "Diagnóstico confidencial direto com os sócios",
+  "Mapa de gargalos em Pessoas, Processos e Tecnologia",
+];
 
 const ExecutiveFAQ = () => {
   const [openIndex, setOpenIndex] = useState(0);
-  const { openDiagnosisModal } = useAxisStore();
+  const { openDiagnosisModal, navigateToHub } = useAxisStore();
 
   const toggleFaq = (idx) => {
     setOpenIndex(openIndex === idx ? -1 : idx);
@@ -67,9 +73,9 @@ const ExecutiveFAQ = () => {
           </div>
         </div>
 
-        {/* Integrated Final Executive CTA */}
-        <div className="mt-14 sm:mt-16 axis-surface rounded-2xl p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-          <div className="max-w-2xl">
+        {/* Structured 2-Column Executive CTA Card */}
+        <div className="mt-14 sm:mt-16 axis-surface rounded-2xl p-6 sm:p-9 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+          <div className="lg:col-span-7">
             <p className="axis-eyebrow !text-[10px] mb-2">
               Próximo Passo Estratégico
             </p>
@@ -79,16 +85,51 @@ const ExecutiveFAQ = () => {
                 inteligência empresarial.
               </span>
             </h3>
+            <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+              {qualificationChecks.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-center gap-2.5 text-xs sm:text-sm axis-text-sub"
+                >
+                  <span className="w-5 h-5 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-gold)] flex items-center justify-center shrink-0">
+                    <IconCheck className="w-3 h-3 axis-accent" />
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <button
-            type="button"
-            onClick={() => openDiagnosisModal("CTA Final — Diagnóstico Completo")}
-            className="w-full sm:w-auto self-start lg:self-auto shrink-0 min-h-[46px] px-7 py-3 rounded-full text-sm font-semibold axis-btn-primary inline-flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <span>Agendar Diagnóstico</span>
-            <IconArrowRight className="w-4 h-4" />
-          </button>
+          <div className="lg:col-span-5 axis-elevated rounded-xl p-5 sm:p-6 flex flex-col gap-3.5">
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.2em] font-semibold axis-accent">
+                Aplicação Executiva · Maringá &amp; Brasil
+              </p>
+              <p className="text-xs sm:text-sm axis-text-sub mt-1 leading-relaxed">
+                Avaliamos seu cenário e indicamos o formato ideal entre
+                Performance e Strategic.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                openDiagnosisModal("CTA Final — Aplicação Diagnóstico Executivo")
+              }
+              className="w-full min-h-[46px] px-6 py-3 rounded-full text-sm font-semibold axis-btn-primary inline-flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Aplicar para Diagnóstico Executivo</span>
+              <IconArrowRight className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigateToHub("sistema", "system", "avaliacao")}
+              className="w-full py-1.5 text-xs font-medium axis-text-muted hover:text-[var(--gold-primary)] transition-colors cursor-pointer"
+            >
+              Prefere testar antes? Fazer Auto-Avaliação (60s) →
+            </button>
+          </div>
         </div>
       </div>
     </section>

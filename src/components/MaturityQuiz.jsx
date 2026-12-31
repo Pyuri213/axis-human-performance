@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { maturityQuizQuestions } from "../constants";
 import useAxisStore from "../store";
+import { track } from "../lib/analytics";
 import { IconArrowRight, IconArrowLeft, IconRefresh } from "./AxisIcons";
 
 const MaturityQuiz = () => {
-  const { openDiagnosisModal } = useAxisStore();
+  const { openDiagnosisModal, setQuizBreakdown } = useAxisStore();
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState({});
   const [showResult, setShowResult] = useState(false);
@@ -203,11 +204,26 @@ const MaturityQuiz = () => {
 
             <button
               type="button"
-              onClick={() =>
+              onClick={() => {
+                const breakdown = maturityQuizQuestions.map((q) => ({
+                  pillar: q.pillar,
+                  score: answers[q.id]?.score || 0,
+                  diagnosis: answers[q.id]?.diagnosis || "",
+                }));
+                const weakPillars = breakdown
+                  .filter((item) => item.score < 70)
+                  .map((item) => item.pillar);
+
+                setQuizBreakdown(breakdown);
+                track("quiz_complete", {
+                  score: totalScore,
+                  level: levelInfo.badge,
+                  weakPillars,
+                });
                 openDiagnosisModal(
                   `Auto-Diagnóstico: ${totalScore}% (${levelInfo.title})`
-                )
-              }
+                );
+              }}
               className="min-h-[44px] px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold axis-btn-primary inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Enviar score para análise ({totalScore}%)</span>

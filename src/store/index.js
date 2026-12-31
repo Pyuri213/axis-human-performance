@@ -1,5 +1,83 @@
 import { create } from "zustand";
 
+const ATTRIBUTION_STORAGE_KEY = "axis-attribution";
+const ATTRIBUTION_PARAMS = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_content",
+  "utm_term",
+  "gclid",
+  "fbclid",
+];
+
+const getInitialAttribution = () => {
+  if (typeof window === "undefined") {
+    return {
+      utm_source: "",
+      utm_medium: "",
+      utm_campaign: "",
+      utm_content: "",
+      utm_term: "",
+      gclid: "",
+      fbclid: "",
+      referrer: "",
+      pathname: "/",
+    };
+  }
+
+  let stored = {};
+  try {
+    stored = JSON.parse(sessionStorage.getItem(ATTRIBUTION_STORAGE_KEY) || "{}");
+  } catch {
+    stored = {};
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const fromUrl = {};
+  let hasUrlAttribution = false;
+
+  for (const key of ATTRIBUTION_PARAMS) {
+    const val = params.get(key);
+    if (val) {
+      fromUrl[key] = val;
+      hasUrlAttribution = true;
+    }
+  }
+
+  const attribution = {
+    utm_source: fromUrl.utm_source || stored.utm_source || "",
+    utm_medium: fromUrl.utm_medium || stored.utm_medium || "",
+    utm_campaign: fromUrl.utm_campaign || stored.utm_campaign || "",
+    utm_content: fromUrl.utm_content || stored.utm_content || "",
+    utm_term: fromUrl.utm_term || stored.utm_term || "",
+    gclid: fromUrl.gclid || stored.gclid || "",
+    fbclid: fromUrl.fbclid || stored.fbclid || "",
+    referrer: stored.referrer || document.referrer || "",
+    pathname: hasUrlAttribution
+      ? window.location.pathname
+      : stored.pathname || window.location.pathname,
+  };
+
+  try {
+    sessionStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(attribution));
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+
+  return attribution;
+};
+
+const getInitialPreset = () => {
+  if (typeof window === "undefined") return "";
+  const pathname = window.location.pathname.toLowerCase();
+  const ref = (new URLSearchParams(window.location.search).get("ref") || "").toLowerCase();
+  if (ref === "maringa" || pathname === "/maringa" || pathname.startsWith("/maringa/")) {
+    return "Auditoria Rápida — Maringá/PR";
+  }
+  return "";
+};
+
 const getInitialTheme = () => {
   if (typeof window !== "undefined") {
     const saved = localStorage.getItem("axis-theme");
@@ -53,11 +131,20 @@ const useAxisStore = create((set, get) => ({
     set({ theme: nextTheme });
   },
 
+  // Attribution & Quiz Context
+  attribution: getInitialAttribution(),
+  initialPreset: getInitialPreset(),
+  quizBreakdown: null,
+  setQuizBreakdown: (breakdown) => set({ quizBreakdown: breakdown }),
+
   // Diagnosis Modal State
   isDiagnosisModalOpen: false,
   diagnosisPreset: "",
   openDiagnosisModal: (preset = "") =>
-    set({ isDiagnosisModalOpen: true, diagnosisPreset: preset }),
+    set((state) => ({
+      isDiagnosisModalOpen: true,
+      diagnosisPreset: preset || state.initialPreset || "",
+    })),
   closeDiagnosisModal: () =>
     set({ isDiagnosisModalOpen: false, diagnosisPreset: "" }),
 
