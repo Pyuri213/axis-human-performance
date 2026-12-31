@@ -415,6 +415,32 @@ body {
   animation: shinySweep 5.5s linear infinite;
 }
 
+@keyframes orbitSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbitSpinSlow 28s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitSpinReverse 36s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -427,6 +453,10 @@ body {
     transition-duration: 0.01ms !important;
   }
   .shiny-text {
+    animation: none !important;
+  }
+  .animate-orbit-slow,
+  .animate-orbit-reverse {
     animation: none !important;
   }
 }

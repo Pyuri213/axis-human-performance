@@ -4,10 +4,11 @@ import gsap from "gsap";
 import { companyInfo } from "../constants";
 import useAxisStore from "../store";
 import { IconArrowRight } from "./AxisIcons";
+import HeroEmblem from "./HeroEmblem";
 
 const Hero = () => {
   const heroRef = useRef(null);
-  const { openDiagnosisModal, navigateToHub, theme } = useAxisStore();
+  const { openDiagnosisModal, navigateToHub } = useAxisStore();
 
   useGSAP(
     () => {
@@ -78,24 +79,9 @@ const Hero = () => {
             </p>
           </div>
 
-          {/* Right: Theme-Aware Brand Signature Card */}
+          {/* Right: Interactive Theme-Native Emblem & 3 Axes Diagram */}
           <div className="lg:col-span-5 hero-media">
-            <div className="relative rounded-2xl overflow-hidden border border-[var(--border-hairline)] shadow-[var(--shadow-card)] aspect-[4/3] sm:aspect-[16/11] lg:aspect-square">
-              <img
-                src="/brand/axis-wall-dark.jpg"
-                alt="AXIS Human Performance Diagnostic System"
-                className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ${
-                  theme === "dark" ? "opacity-100" : "opacity-0 pointer-events-none"
-                }`}
-              />
-              <img
-                src="/brand/axis-wall-light.jpg"
-                alt="AXIS Human Performance Diagnostic System"
-                className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ${
-                  theme === "light" ? "opacity-100" : "opacity-0 pointer-events-none"
-                }`}
-              />
-            </div>
+            <HeroEmblem />
           </div>
         </div>
       </div>
