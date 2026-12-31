@@ -7,7 +7,7 @@ import { IconArrowRight } from "./AxisIcons";
 
 const Hero = () => {
   const heroRef = useRef(null);
-  const { openDiagnosisModal, navigateToHub } = useAxisStore();
+  const { openDiagnosisModal, navigateToHub, theme } = useAxisStore();
 
   useGSAP(
     () => {
@@ -78,39 +78,23 @@ const Hero = () => {
             </p>
           </div>
 
-          {/* Right: Authentic Brand Photo — Compact on Mobile */}
+          {/* Right: Theme-Aware Brand Signature Card */}
           <div className="lg:col-span-5 hero-media">
-            <div className="relative rounded-2xl overflow-hidden border border-[var(--border-hairline)] shadow-2xl">
+            <div className="relative rounded-2xl overflow-hidden border border-[var(--border-hairline)] shadow-[var(--shadow-card)] aspect-[4/3] sm:aspect-[16/11] lg:aspect-square">
               <img
-                src="/brand/axis-wall-logo.jpg"
+                src="/brand/axis-wall-dark.jpg"
                 alt="AXIS Human Performance Diagnostic System"
-                className="w-full aspect-[4/3] sm:aspect-[16/11] lg:aspect-square object-cover object-center"
+                className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ${
+                  theme === "dark" ? "opacity-100" : "opacity-0 pointer-events-none"
+                }`}
               />
-              <div
-                className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex items-end justify-between gap-4"
-                style={{
-                  background:
-                    "linear-gradient(to top, var(--hero-scrim-from), var(--hero-scrim-via), transparent)",
-                }}
-              >
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] axis-accent font-semibold">
-                    Assinatura Institucional
-                  </p>
-                  <p
-                    className="text-xs sm:text-sm font-medium mt-0.5"
-                    style={{ color: "var(--hero-caption-text)" }}
-                  >
-                    Diagnostic System · Estratégia & Tecnologia
-                  </p>
-                </div>
-                <span
-                  className="text-[11px] tabular-nums shrink-0"
-                  style={{ color: "var(--hero-caption-muted)" }}
-                >
-                  Est. 2026
-                </span>
-              </div>
+              <img
+                src="/brand/axis-wall-light.jpg"
+                alt="AXIS Human Performance Diagnostic System"
+                className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 ${
+                  theme === "light" ? "opacity-100" : "opacity-0 pointer-events-none"
+                }`}
+              />
             </div>
           </div>
         </div>
